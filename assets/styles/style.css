@@ -1,0 +1,1011 @@
+/* ==================== 1. DESIGN TOKENS & VARIABLES ==================== */
+:root {
+    --bg-primary: #0a0a0c;
+    --bg-secondary: #121318;
+    --bg-surface: #1a1c23;
+    --bg-card: #20232c;
+    --text-primary: #f0f2f5;
+    --text-secondary: #9aa0a6;
+    --accent-red: #c9182b;
+    --accent-crimson: #ff2a42;
+    --accent-wine: #9B111E73;
+    --border-color: #2b2f3a;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --transition: 0.25s ease-in-out;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-mono: "Fira Code", "Courier New", Courier, monospace;
+}
+
+/* ==================== 2. JAVASCRIPT LIGHT MODE SWITCH ==================== */
+
+
+/* متغیرهای حالتِ تاریک - وقتی کلاس dark-mode روی wrapper باشه اعمال میشه */
+.site-wrapper.dark-mode {
+    --bg-primary: #f5f6f8;
+    --bg-secondary: #ffffff;
+    --bg-surface: #e9ecef;
+    --bg-card: #dee2e6;
+    --text-primary: #121417;
+    --text-secondary: #5a626a;
+    --border-color: #ced4da;
+    --accent-red: #b3001e;
+    --accent-crimson: #d90429;
+}
+
+/* تغییر موقعیتِ توپِ سوئیچ - وقتی کلاس dark-mode باشه اعمال میشه */
+.site-wrapper.dark-mode .switch-ball {
+    transform: translateX(26px);
+}
+
+
+/* ==================== 3. RESET & GLOBAL STYLES ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding: 10px;
+}
+
+.header-container,
+.main-content,
+.footer-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    /* مرکز کردنِ دقیق */
+    width: 100%;
+    /* اطمینان از اینکه المان‌ها عرضِ والد را پر می‌کنند */
+    padding: 0;
+    /* حذفِ پدینگِ اضافه اگر قبلاً بوده */
+}
+
+.site-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-primary);
+    transition: background-color var(--transition), color var(--transition);
+    /* اضافه کردنِ این خط برای حفاظت از لبه‌ها در موبایل */
+    padding: 1rem 1rem;
+    overflow-x: hidden;
+    /* جلوگیری از اسکرول افقیِ مزاحم */
+    margin-bottom: 1rem;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Utility Buttons */
+.btn {
+    padding: 0.65rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: var(--accent-crimson);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--accent-red);
+    box-shadow: 0 0 15px rgba(255, 42, 66, 0.4);
+}
+
+.btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-surface);
+    border-color: var(--accent-crimson);
+}
+
+.btn-danger {
+    background: transparent;
+    color: var(--accent-crimson);
+    border: 1px solid var(--accent-crimson);
+}
+
+.btn-danger:hover {
+    background: var(--accent-crimson);
+    color: #ffffff;
+}
+
+.btn-icon {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--accent-crimson);
+    color: #ffffff;
+    border-color: var(--accent-crimson);
+}
+
+/* ==================== 4. HEADER & NAVBAR (PURE CSS DROPDOWN) ==================== */
+.main-header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 1.5px;
+    font-family: var(--font-mono);
+}
+
+.logo-accent {
+    color: var(--accent-crimson);
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-link,
+.dropdown-trigger {
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition), background-color var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.nav-link:hover,
+.dropdown-trigger:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 210px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    list-style: none;
+    padding: 0.5rem 0;
+    box-shadow: center;
+}
+
+.nav-link,
+.dropdown-trigger {
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition), background-color var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.nav-link:hover,
+.dropdown-trigger:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 210px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    list-style: none;
+    padding: 0.5rem 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all var(--transition);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 0.6rem 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.dropdown-menu li a:hover {
+    color: var(--accent-crimson);
+    background: var(--bg-card);
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Theme Switch Button */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.theme-switch {
+
+    gap: 3rem;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(255, 42, 66, 0.15);
+    color: var(--accent-crimson);
+    border: 1px solid var(--accent-crimson);
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.highlight {
+    color: var(--accent-crimson);
+}
+
+.hero-desc {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Hero Slider */
+.hero-slider-chamber {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    height: 360px;
+}
+
+.slider-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    font-family: var(--font-mono);
+    color: #ffffff;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition);
+}
+
+.slider-btn:hover {
+    background: var(--accent-crimson);
+}
+
+.slider-btn.prev {
+    left: 15px;
+}
+
+.slider-btn.next {
+    right: 15px;
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: var(--accent-crimson);
+}
+
+/* ==================== 6. CAROUSELS (HORIZONTAL & VERTICAL) ==================== */
+.main-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.8rem;
+}
+
+.carousel-nav-btns {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Horizontal Carousel */
+.horizontal-carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* فایرفاکس */
+    -ms-overflow-style: none;
+    /* اج */
+}
+
+.horizontal-carousel-track::-webkit-scrollbar {
+    display: none;
+    /* کروم و بقیه */
+}
+
+.horizontal-carousel-track::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.h-card {
+    flex: 0 0 320px;
+    width: 320px;
+    background: #16181e;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.h-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    padding: 12px;
+}
+
+.card-info span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Vertical Carousel */
+.vertical-carousel-wrapper {
+    height: 480px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    padding: 1rem;
+}
+
+.vertical-carousel-track {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.vertical-carousel-track::-webkit-scrollbar {
+    width: 6px;
+}
+
+.vertical-carousel-track::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.v-card {
+    display: flex;
+    gap: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 140px;
+    flex-shrink: 0;
+}
+
+.v-card img {
+    width: 120px;
+    height: 100%;
+}
+
+/* ==================== 7. HYBRID GRID (MASONRY MATRIX) ==================== */
+.filter-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--accent-crimson);
+    color: #ffffff;
+    border-color: var(--accent-crimson);
+}
+
+.hybrid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-auto-rows: 200px;
+    gap: 1.2rem;
+    grid-auto-flow: dense;
+}
+
+.grid-item {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    transition: transform var(--transition);
+}
+
+.grid-item:hover img {
+    transform: scale(1.05);
+}
+
+.grid-item .tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    border-radius: 4px;
+}
+
+/* Grid Spanning Classes */
+.item-horizontal {
+    grid-column: span 2;
+}
+
+.item-vertical {
+    grid-row: span 2;
+}
+
+.item-square {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+/* ==================== 8. COUNTDOWN TIMER ==================== */
+.timer-module {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.timer-header p {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    margin-top: 0.5rem;
+}
+
+.countdown-display {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2.5rem 0;
+    flex-wrap: wrap;
+}
+
+.time-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem 1.8rem;
+    border-radius: var(--radius-md);
+    min-width: 110px;
+}
+
+.time-val {
+    font-size: 3rem;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color: var(--accent-crimson);
+    display: block;
+}
+
+.time-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ==================== 9. JS LAB & TERMINAL ==================== */
+.lab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 1.5rem;
+}
+
+.lab-controls {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-input {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--accent-crimson);
+}
+
+.lab-btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.lab-terminal {
+    background: #000000;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #4af626;
+    /* Terminal green */
+    height: 220px;
+    overflow-y: auto;
+}
+
+.term-line {
+    margin-bottom: 0.4rem;
+}
+
+/* ==================== 10. FOOTER ==================== */
+.main-footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 3rem 2rem 1.5rem;
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-brand h3 {
+    font-family: var(--font-mono);
+    color: var(--accent-crimson);
+    margin-bottom: 0.5rem;
+}
+
+.footer-brand p {
+    color: var(--text-secondary);
+}
+
+.footer-links ul {
+    list-style: none;
+    margin-top: 0.5rem;
+}
+
+.footer-links li a {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.footer-links li a:hover {
+    color: var(--text-primary);
+}
+
+.status-online {
+    color: #4af626;
+    font-weight: bold;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* ==================== 11. RESPONSIVE MEDIA QUERIES ==================== */
+@media (max-width: 992px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .item-horizontal {
+        grid-column: span 1;
+    }
+}
+
+
+/* ==================== SECTION SPACER (Breathing Room) ==================== */
+.section-spacer {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+/* برای اینکه هیرو (Hero) خیلی زیاد از بالا فاصله نگیرد */
+.hero-section {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+}
+
+/* Header Toggle Code : Css Upgrades */
+
+/* وضعیت Awakened / Ready */
+.is-awakened {
+    color: #00ff66 !important;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.5) !important;
+}
+
+.btn-awakened {
+    background-color: #00ff66 !important;
+    box-shadow: 0 0 15px #00ff66 !important;
+    color: #fff !important;
+}
+
+.badge-awakened {
+    /* پس‌زمینه نیمه‌شفاف شیشه‌ای با کمی بلور برای لایه پشتش */
+    background: rgba(0, 255, 102, 0.08) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    /* رنگ متن و تایپوگرافی تمیز نئونی */
+    color: #e6fff0 !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    /* بردر باریک فسفری با اوپاسیتی کنترل‌شده */
+    border: 1px solid rgba(0, 255, 102, 0.6) !important;
+    border-radius: 9999px;
+    /* شکل کپسولی تمیز */
+    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    /* شبیه‌سازی نور نئون روی متن */
+    text-shadow:
+        0 0 4px #00ff66,
+        0 0 12px rgba(0, 255, 102, 0.7);
+
+    /* سه‌لایه Glow: تابش داخلی + هسته خارجی + هاله محیطی */
+    box-shadow:
+        inset 0 0 10px rgba(0, 255, 102, 0.25),
+        0 0 10px rgba(0, 255, 102, 0.5),
+        0 0 25px rgba(0, 255, 102, 0.25) !important;
+
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.badge-deactivated {
+    background: rgba(255, 0, 51, 0.06) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    color: #ffb3be !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    border: 1px solid rgba(255, 0, 51, 0.4) !important;
+    border-radius: 9999px;
+    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    text-shadow:
+        0 0 4px #ff0033,
+        0 0 10px rgba(255, 0, 51, 0.6);
+
+    box-shadow:
+        inset 0 0 8px rgba(255, 0, 51, 0.2),
+        0 0 8px rgba(255, 0, 51, 0.35),
+        0 0 18px rgba(255, 0, 51, 0.15) !important;
+
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* وضعیت Not Ready */
+.is-not-ready {
+    color: #ff0033 !important;
+    text-shadow: 0 0 10px rgba(204, 29, 64, 0.5) !important;
+}
+
+.btn-not-ready {
+    background-color: #ff0033 !important;
+    box-shadow: 0 0 15px #ff0033 !important;
+    color: #fff !important;
+}
+
+/* adding IMg  */
+
+#item-form {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+#item-form input[type="text"] {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    padding: 1rem 2rem;
+    outline: none;
+    flex: 1 1 200px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+
+#item-form input[type="text"]::placeholder {
+    color: var(--accent-red);
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+}
+
+#item-form input[type="text"]:focus {
+    color: var(--accent-red);
+    box-shadow: 0 0 15px var(--accent-wine);
+}
+
+#item-form button[type="submit"] {
+    background: var(--accent-crimson);
+    color: var(--text-primary) و rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 2rem;
+    font: 600 0.9rem var(--font-mono);
+    transition: background var(--transition),
+        box-shadow var(--transition),
+        color var(--transition),
+        text-shadow var(--transition),
+        border-color var(--transition);
+}
+
+#item-form button[type="submit"]:hover {
+    background: var(--accent-red);
+    box-shadow: 0 0 15px var(--accent-wine);
+    color: var(#ffffff);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.save-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.save-toggle-label input {
+    appearance: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    background: var(--bg-card);
+    border: 1px solid var(--accent-crimson);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+
+    transition: var(--transition);
+
+}
+
+.save-toggle-label input:checked {
+    background: var(--accent-crimson);
+    box-shadow: 0 0 10px var(--accent-wine);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}

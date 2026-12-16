@@ -1,0 +1,373 @@
+/* ==========================================================================
+   PROJECT: NECRO-CORE ENGINE
+   ARCHITECT: Wilad The Necro-Monarch
+   ========================================================================== */
+
+// --- 1. DOM SELECTORS ---
+// Header Elements
+const headerBtn = document.getElementById('header-action-btn');
+const heroTitle = document.getElementById('hero-title');
+const heroDesc = document.getElementById('hero-desc');
+const badgeActive = document.getElementById('badge');
+
+// Terminal Elements
+const terminal = document.getElementById('terminal-screen');
+const injectBtn = document.getElementById('inject-btn');
+const labInput = document.getElementById('lab-input');
+const purgeBtn = document.getElementById('clear-term-btn');
+const fetchBtn = document.getElementById('fetch-sim-btn');
+
+// Hybrid Grid Elements
+const filterBtn = document.querySelectorAll('.filter-btn');
+const gridItem = document.querySelectorAll('.grid-item');
+
+// Dark Mode Elements
+const siteWrapper = document.querySelector('.site-wrapper');
+const themeSwitch = document.querySelector('.theme-switch');
+
+// Slider Elements
+const sliders = document.querySelectorAll('.slide');
+const sliderTrack = document.querySelector('.slider-track');
+const sliderContainer = document.getElementById('hero-slider');
+const prevSlider = document.getElementById('slider-prev');
+const nextSlider = document.getElementById('slider-next');
+const dots = document.querySelectorAll('.dot');
+
+// Horizontal Carousel Elements
+const track = document.getElementById('h-carousel-track');
+const prevBtn = document.getElementById('h-prev');
+const nextBtn = document.getElementById('h-next');
+
+
+// --- 2. STATE MANAGEMENT & LOCAL STORAGE ---
+const armyStatus = {
+    commander: 'Wilad',
+    unitCount: 500,
+    status: 'Ready'
+};
+
+// خواندن وضعیت اولیه از کشوی مرورگر (LocalStorage)
+const savedStatus = localStorage.getItem('savedArmyStatus');
+
+if (savedStatus) {
+    armyStatus.status = savedStatus;
+
+    if (savedStatus === 'Not Ready') {
+        applyAwakenedState();
+    }
+}
+
+function applyAwakenedState() {
+    headerBtn.textContent = 'Awakened';
+    heroTitle.textContent = `${armyStatus.commander} Welcome To Our Army , Units ${armyStatus.unitCount} , Ready`;
+    heroDesc.textContent = `${armyStatus.commander} Is Joined The Game ,Iron Discipline Shows Up`;
+    badgeActive.textContent = 'Frozen Arc : Activated';
+
+    heroTitle.classList.remove('is-not-ready');
+    heroTitle.classList.add('is-awakened');
+    heroDesc.classList.add('is-awakened');
+    headerBtn.classList.remove('btn-not-ready');
+    headerBtn.classList.add('btn-awakened');
+    badgeActive.classList.remove('badge-deactivated');
+    badgeActive.classList.add('badge-awakened');
+}
+
+function applyDeactivatedState() {
+    heroTitle.textContent = 'Player Is Not Ready Yet';
+    headerBtn.textContent = 'Not Awakened';
+    heroDesc.textContent = 'Player Is Offline ...';
+    badgeActive.textContent = 'Frozen Arc : Deactive';
+
+    heroTitle.classList.remove('is-awakened');
+    heroTitle.classList.add('is-not-ready');
+    heroDesc.classList.remove('is-awakened');
+    headerBtn.classList.remove('btn-awakened');
+    headerBtn.classList.add('btn-not-ready');
+    badgeActive.classList.remove('badge-awakened');
+    badgeActive.classList.add('badge-deactivated');
+}
+
+// دکمه تغییر فاز ارتش (Awaken Toggle)
+headerBtn.addEventListener('click', function () {
+    if (armyStatus.status === 'Ready') {
+        applyAwakenedState();
+        armyStatus.status = 'Not Ready';
+        localStorage.setItem('savedArmyStatus', 'Not Ready');
+    } else {
+        applyDeactivatedState();
+        armyStatus.status = 'Ready';
+        localStorage.setItem('savedArmyStatus', 'Ready');
+    }
+});
+
+
+// --- 3. THEME TOGGLE (DARK MODE) ---
+themeSwitch.addEventListener('click', function (e) {
+    e.preventDefault();
+    siteWrapper.classList.toggle('dark-mode');
+});
+
+
+// --- 4. TERMINAL LOGIC ---
+injectBtn.addEventListener('click', function () {
+    const textInput = labInput.value.trim();
+    if (textInput === "") return;
+
+    const newText = document.createElement('p');
+    newText.textContent = textInput;
+    terminal.appendChild(newText);
+    labInput.value = "";
+});
+
+labInput.addEventListener('keydown', function (event) {
+    if (event.key === "Enter") {
+        injectBtn.click();
+    }
+});
+
+purgeBtn.addEventListener('click', function () {
+    terminal.innerHTML = "";
+});
+
+
+// --- 5. HYBRID GRID FILTER ---
+filterBtn.forEach(button => {
+    button.addEventListener('click', () => {
+        const filterValues = button.getAttribute('data-filter');
+
+        gridItem.forEach(item => {
+            if (filterValues === "all" || item.dataset.type === filterValues) {
+                item.style.opacity = "1";
+                item.style.filter = "none";
+            } else {
+                item.style.opacity = "0.1";
+                item.style.filter = "grayscale(100%)";
+            }
+        });
+    });
+});
+
+
+// --- 6. COUNTDOWN ENGINE (PROTOCOL APEX TIMER) ---
+let timerID = null;
+
+function updateDisplay() {
+    const targetDate = new Date("2027-05-15T00:00:00").getTime();
+    const nowadays = new Date().getTime();
+    const diffDate = targetDate - nowadays;
+
+    const diffDateResult = Math.floor(diffDate / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diffDate % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diffDate % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diffDate % (1000 * 60)) / 1000);
+
+    document.getElementById('days-val').textContent = diffDateResult;
+    document.getElementById('hours-val').textContent = hours;
+    document.getElementById('minutes-val').textContent = minutes;
+    document.getElementById('seconds-val').textContent = seconds;
+}
+
+function startTimer() {
+    if (timerID !== null) return;
+    updateDisplay();
+    timerID = setInterval(updateDisplay, 1000);
+    localStorage.setItem('timerRunning', 'true');
+}
+
+function pauseTimer() {
+    clearInterval(timerID);
+    timerID = null;
+    localStorage.removeItem('timerRunning');
+}
+
+window.onload = function () {
+    if (localStorage.getItem('timerRunning') === "true") {
+        startTimer();
+    }
+};
+
+document.getElementById('timer-start-btn').addEventListener('click', startTimer);
+document.getElementById('timer-pause-btn').addEventListener('click', pauseTimer);
+
+
+// --- 7. HERO SLIDER ---
+let currentSlide = 0;
+let slideInterval = null;
+
+function showSlides(index) {
+    sliderTrack.style.transform = `translateX(-${index * 100}%)`;
+    updateDots(index);
+}
+
+function nextSlide() {
+    currentSlide++;
+    if (currentSlide >= sliders.length) {
+        currentSlide = 0;
+    }
+    showSlides(currentSlide);
+}
+
+function prevSlide() {
+    currentSlide--;
+    if (currentSlide < 0) {
+        currentSlide = sliders.length - 1;
+    }
+    showSlides(currentSlide);
+}
+
+function startAutoSlide() {
+    if (slideInterval !== null) return;
+    slideInterval = setInterval(nextSlide, 5000);
+}
+
+function updateDots(index) {
+    dots.forEach(dot => dot.classList.remove('active'));
+    if (dots[index]) dots[index].classList.add('active');
+}
+
+startAutoSlide();
+
+if (sliderContainer) {
+    sliderContainer.addEventListener('mouseenter', () => {
+        clearInterval(slideInterval);
+        slideInterval = null;
+    });
+
+    sliderContainer.addEventListener('mouseleave', () => {
+        startAutoSlide();
+    });
+}
+
+if (nextSlider) nextSlider.addEventListener('click', nextSlide);
+if (prevSlider) prevSlider.addEventListener('click', prevSlide);
+
+dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+        currentSlide = Number(e.target.dataset.index);
+        showSlides(currentSlide);
+    });
+});
+
+
+// --- 8. HORIZONTAL INFINITE CAROUSEL ---
+if (track) {
+    const cards = Array.from(track.children);
+    cards.forEach(card => {
+        const clone = card.cloneNode(true);
+        track.appendChild(clone);
+    });
+
+    let speed = 1;
+    let isPaused = false;
+    let resumeTimeout = null;
+
+    function animate() {
+        if (!isPaused) {
+            track.scrollLeft += speed;
+            const maxScroll = track.scrollWidth / 2;
+
+            if (track.scrollLeft >= maxScroll) {
+                track.scrollLeft -= maxScroll;
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+
+    track.addEventListener('mouseenter', () => { isPaused = true; });
+    track.addEventListener('mouseleave', () => { isPaused = false; });
+
+    const step = 340;
+
+    function handleManualScroll(direction) {
+        isPaused = true;
+        clearTimeout(resumeTimeout);
+
+        track.scrollBy({
+            left: direction * step,
+            behavior: 'smooth'
+        });
+
+        setTimeout(() => {
+            const maxScroll = track.scrollWidth / 2;
+            if (track.scrollLeft >= maxScroll) {
+                track.scrollLeft -= maxScroll;
+            } else if (track.scrollLeft <= 0) {
+                track.scrollLeft += maxScroll;
+            }
+        }, 350);
+
+        resumeTimeout = setTimeout(() => {
+            isPaused = false;
+        }, 1500);
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', () => handleManualScroll(1));
+    if (prevBtn) prevBtn.addEventListener('click', () => handleManualScroll(-1));
+}
+
+
+// --- 9. SHADOW ARMY CARD VISUALIZER ---
+const myCustomData = [
+    {
+        id: 1,
+        title: "Igris The Bloodred",
+        role: "Commander",
+        image: "https://i.pinimg.com/736x/0a/7f/ed/0a7fed8f8fe18015fd69cca586b2644f.jpg",
+        stats: "ATK: 940 | DEF: 820"
+    },
+    {
+        id: 2,
+        title: "Beru The Ant King",
+        role: "Ant King",
+        image: "https://i.pinimg.com/736x/b0/6a/0b/b06a0b68f148c5cca65a66f2b021efd0.jpg",
+        stats: "ATK: 650 | DEF: 1200"
+    },
+    {
+        id: 3,
+        title: "Tusk The Shaman",
+        role: "Shaman Elementalist",
+        image: "https://i.pinimg.com/736x/75/cb/19/75cb1927d618eca9801a7d55e3f633ae.jpg",
+        stats: "ATK: 810 | DEF: 700"
+    }
+];
+
+function renderMyCards() {
+    terminal.innerHTML = `<p style="color: #38bdf8;">> [SYSTEM]: Loading Custom Visual Assets...</p>`;
+
+    setTimeout(() => {
+        const cardsHTML = myCustomData.map(item => `
+            <div style="
+                display: flex; 
+                align-items: center; 
+                gap: 12px; 
+                background: #111827; 
+                border: 1px solid #374151; 
+                border-radius: 8px; 
+                padding: 10px; 
+                margin-bottom: 8px;
+            ">
+                <img 
+                    src="${item.image}" 
+                    alt="${item.title}" 
+                    style="width: 55px; height: 55px; border-radius: 6px; object-fit: cover; border: 1px solid #6366f1;"
+                />
+                <div style="text-align: left;">
+                    <h4 style="margin: 0; color: #f3f4f6; font-size: 14px;">#${item.id} ${item.title}</h4>
+                    <span style="color: #a855f7; font-size: 11px; font-weight: bold;">[${item.role}]</span>
+                    <p style="margin: 3px 0 0 0; color: #9ca3af; font-size: 11px; font-family: monospace;">${item.stats}</p>
+                </div>
+            </div>
+        `).join('');
+
+        terminal.innerHTML = `
+            <p style="color: #22c55e; margin-bottom: 8px;">> [SUCCESS]: 3 Assets Deployed to Screen.</p>
+            ${cardsHTML}
+        `;
+    }, 400);
+}
+
+if (fetchBtn) {
+    fetchBtn.addEventListener('click', renderMyCards);
+}

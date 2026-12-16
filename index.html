@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Necro-Core</title>
+    <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+
+<body>
+    <div class="site-wrapper">
+        <!-- ==================== HEADER & NAVBAR ==================== -->
+        <header class="main-header">
+            <div class="header-container">
+                <a href="#" class="brand-logo">
+                    <span class="logo-accent">NECRO</span>-MONARCH
+                </a>
+
+                <nav class="navbar" id="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="#hero" class="nav-link">Domain</a></li>
+                        <li class="nav-item dropdown">
+                            <button class="dropdown-trigger" type="button">
+                                Protocols <span class="arrow">▼</span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a href="#slider-section">Slider Chamber</a></li>
+                                <li><a href="#carousel-horizontal">Horizontal Carousels</a></li>
+                                <li><a href="#carousel-vertical">Vertical Chamber</a></li>
+                                <li><a href="#gallery-grid">Grid Matrix</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="#timer-section" class="nav-link">Countdown</a></li>
+                        <li class="nav-item"><a href="#js-lab" class="nav-link">JS Lab</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <!-- Pure CSS Theme Switch Toggle Label -->
+                    <label for="theme-toggle" class="theme-switch" title="Toggle Theme (Pure CSS)">
+                        <span class="switch-icon sun">☀️</span>
+                        <span class="switch-icon moon">🌙</span>
+                        <span class="switch-ball" id="switch-ball"></span>
+                    </label>
+                    <button class="btn btn-primary" id="header-action-btn">Awaken</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== HERO SECTION & SLIDER ==================== -->
+        <section class="hero-section" id="hero">
+            <div class="hero-content">
+                <span class="badge" id="badge">Frozen Arc: Deactive</span>
+                <h1 class="hero-title" id="hero-title">Rule The Code, <span class="highlight">Command The Shadows</span>
+                </h1>
+                <p class="hero-desc" id="hero-desc">The ultimate modular proving ground for DOM manipulation,
+                    asynchronous mechanics, and raw UI domination.</p>
+                <div class="hero-cta-group">
+                    <button class="btn btn-primary" id="hero-btn-primary">Initialize Test</button>
+                    <button class="btn btn-secondary" id="hero-btn-secondary">Log State</button>
+                </div>
+            </div>
+
+            <!-- Hero Slider Component (Ready for JS Control) -->
+            <div class="hero-slider-chamber" id="hero-slider">
+                <div class="slider-track" id="hero-slider-track">
+                    <div class="slide active">
+                        <img src="https://wallpapercave.com/wp/wp13605566.jpg" alt="Chamber Slide 1">
+                        <div class="slide-caption">Realm Alpha: Cold Boot</div>
+                    </div>
+                    <div class="slide">
+                        <img src="assets/img/HeaderCarusel1.jpg" alt="Chamber Slide 2">
+                        <div class="slide-caption">Realm Beta: Shadow Monarch</div>
+                    <div class="slide">
+                        <img src="assets/img/headercarusel3.jpeg" alt="Chamber Slide 3">
+                        <div class="slide-caption">Realm Gamma: The Awakening</div>
+                    </div>
+                </div>
+                <button class="slider-btn prev" id="slider-prev">&#10094;</button>
+                <button class="slider-btn next" id="slider-next">&#10095;</button>
+                <div class="slider-dots" id="slider-dots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="main-content">
+
+            <!-- 1. Horizontal Carousel -->
+            <section class="module-section" id="carousel-horizontal">
+                <div class="section-header">
+                    <h2>Horizontal Visuals Carousel</h2>
+                    <div class="carousel-nav-btns">
+                        <button class="btn-icon" id="h-prev">&larr;</button>
+                        <button class="btn-icon" id="h-next">&rarr;</button>
+                    </div>
+                </div>
+                <div class="carousel-viewport">
+                    <div class="horizontal-carousel-track" id="h-carousel-track">
+                        <div class="h-card">
+                            <img src="assets/img/HorizontalVisualsCarusel.jpg" alt="Horizontal Asset 1">
+                            <div class="card-info">
+                                <h4>Sector 01</h4><span>Landscape Spec</span>
+                            </div>
+                        </div>
+                        <div class="h-card">
+                            <img src="assets/img/HorizontalVisualsCarusel1.jpg" alt="Horizontal Asset 2">
+                            <div class="card-info">
+                                <h4>Sector 02</h4><span>Landscape Spec</span>
+                            </div>
+                        </div>
+                        <div class="h-card">
+                            <img src="assets/img/HorizontalVisualsCarusel2.png" alt="Horizontal Asset 3">
+                            <div class="card-info">
+                                <h4>Sector 03</h4><span>Landscape Spec</span>
+                            </div>
+                        </div>
+                        <div class="h-card">
+                            <img src="assets/img/HorizontalVisualsCarusel3.webp" alt="Horizontal Asset 4">
+                            <div class="card-info">
+                                <h4>Sector 04</h4><span>Landscape Spec</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Vertical Carousel Chamber -->
+            <section class="module-section" id="carousel-vertical">
+                <div class="section-header">
+                    <h2>Vertical Monolith Carousel</h2>
+                    <div class="carousel-nav-btns">
+                        <button class="btn-icon" id="v-prev">&uarr;</button>
+                        <button class="btn-icon" id="v-next">&darr;</button>
+                    </div>
+                </div>
+                <div class="vertical-carousel-wrapper">
+                    <div class="vertical-carousel-track" id="v-carousel-track">
+                        <div class="v-card">
+                            <img src="assets/img/JsMonolichCarusel.webp" alt="Vertical Asset 1">
+                            <div class="card-info">
+                                <h4>Pillar I</h4><span>Portrait Node</span>
+                            </div>
+                        </div>
+                        <div class="v-card">
+                            <img src="assets/img/PythonMonolichCarusel.webp" alt="Vertical Asset 2">
+                            <div class="card-info">
+                                <h4>Pillar II</h4><span>Portrait Node</span>
+                            </div>
+                        </div>
+                        <div class="v-card">
+                            <img src="assets/img/KMonolichCarusel.webp" alt="Vertical Asset 3">
+                            <div class="card-info">
+                                <h4>Pillar III</h4><span>Portrait Node</span>
+                            </div>
+                        </div>
+                        <div class="v-card">
+                            <img src="https://picsum.photos/400/600?random=14" alt="Vertical Asset 4">
+                            <div class="card-info">
+                                <h4>Pillar IV</h4><span>Portrait Node</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Dynamic Hybrid Grid (Horizontal + Vertical Photos) -->
+            <section class="module-section" id="gallery-grid">
+                <div class="section-header">
+                    <h2>Hybrid Matrix Grid (Dense Masonry Layout)</h2>
+                    <div class="filter-group" id="grid-filter-group">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="horizontal">Horizontal</button>
+                        <button class="filter-btn" data-filter="vertical">Vertical</button>
+                    </div>
+                </div>
+
+                <div class="hybrid-grid" id="main-hybrid-grid">
+                    <div class="grid-item item-horizontal" data-type="horizontal">
+                        <img src="assets/img/yuta2.png" alt="Grid Horizontal 1">
+                        <span class="tag">Landscape #1</span>
+                    </div>
+                    <div class="grid-item item-vertical" data-type="vertical">
+                        <img src="assets/img/jinwoo.jpg" alt="Grid Vertical 1">
+                        <span class="tag">Portrait #1</span>
+                    </div>
+                    <div class="grid-item item-square" data-type="horizontal">
+                        <img src="assets/img/Ishiguri.png" alt="Grid Square 1">
+                        <span class="tag">Block #1</span>
+                    </div>
+                    <div class="grid-item item-vertical" data-type="vertical">
+                        <img src="assets/img/SunJinwoo.jpg" alt="Grid Vertical 2">
+                        <span class="tag">Portrait #2</span>
+                    </div>
+                    <div class="grid-item item-horizontal" data-type="horizontal">
+                        <img src="assets/img/AotS2.jpg" alt="Grid Horizontal 2">
+                        <span class="tag">Landscape #2</span>
+                    </div>
+                    <div class="grid-item item-square" data-type="horizontal">
+                        <img src="assets/img/Aot.jpg" alt="Grid Square 2">
+                        <span class="tag">Block #2</span>
+                    </div>
+                </div>
+                <form id="item-form">
+                    <input type="text" id="item-image" placeholder="Image's URL" required>
+                    <!-- چک‌باکس جدید انتخاب وضعیت سیو -->
+                    <label class="save-toggle-label">
+                        <input type="checkbox" id="item-save-toggle">
+                        <span>Save in library</span>
+                    </label>
+                    <button type="submit"> Save In DataBase </button>
+                </form>
+            </section>
+
+            <section>
+                <div id="user-container" class="grid-container"></div>
+
+            </section>
+
+            <!-- 4. Precision Countdown Timer Node -->
+            <section class="module-section timer-module" id="timer-section">
+                <div class="timer-box">
+                    <div class="timer-header">
+                        <h2>Mission CountDown</h2>
+                        <p>Target Target Timeline: 241 Days / Arc Phase</p>
+                    </div>
+                    <div class="countdown-display" id="countdown-display">
+                        <div class="time-block">
+                            <span class="time-val" id="days-val">241</span>
+                            <span class="time-label">Days</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-val" id="hours-val">00</span>
+                            <span class="time-label">Hours</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-val" id="minutes-val">00</span>
+                            <span class="time-label">Minutes</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-val" id="seconds-val">00</span>
+                            <span class="time-label">Seconds</span>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn-primary" id="timer-start-btn">Start Arc Clock</button>
+                        <button class="btn btn-secondary" id="timer-pause-btn">Pause</button>
+                        <button class="btn btn-danger" id="timer-reset-btn">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. JS Interactive Testing Playground / Dynamic Console Output -->
+            <section class="module-section lab-module" id="js-lab">
+                <div class="section-header">
+                    <h2>JS Laboratory & State Terminal</h2>
+                </div>
+                <div class="lab-grid">
+                    <div class="lab-controls">
+                        <input type="text" id="lab-input" placeholder="Type payload to inject..." class="form-input">
+                        <div class="lab-btn-stack">
+                            <button class="btn btn-primary" id="inject-btn">Inject to DOM</button>
+                            <button class="btn btn-secondary" id="fetch-sim-btn">Fetch Mock API</button>
+                            <button class="btn btn-danger" id="clear-term-btn">Purge Terminal</button>
+                        </div>
+                    </div>
+                    <div class="lab-terminal" id="terminal-screen">
+                        <p class="term-line">> Necro-System initialized.</p>
+                        <p class="term-line">> Ready for JavaScript mastery tests.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="main-footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <h3>Wilad The Necro-Monarch</h3>
+                    <p>Lok'tar Ogar. No shortcuts, no compromises.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#hero">Overview</a></li>
+                        <li><a href="#gallery-grid">Grid Vault</a></li>
+                        <li><a href="#timer-section">Countdown Clock</a></li>
+                    </ul>
+                </div>
+                <div class="footer-status">
+                    <h4>System Stats</h4>
+                    <p id="footer-status-log">Status: <span class="status-online">Online</span></p>
+                    <p>Mode: Front-End Sorcerer</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Necro-Core Architecture. Built for pure JS dom manipulation.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JS File to be crafted by Wilad -->
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
