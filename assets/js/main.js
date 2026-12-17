@@ -275,8 +275,12 @@ if (track) {
 
     requestAnimationFrame(animate);
 
-    track.addEventListener('mouseenter', () => { isPaused = true; });
-    track.addEventListener('mouseleave', () => { isPaused = false; });
+    track.addEventListener('mouseenter', () => {
+        isPaused = true;
+    });
+    track.addEventListener('mouseleave', () => {
+        isPaused = false;
+    });
 
     const step = 340;
 
@@ -309,26 +313,25 @@ if (track) {
 
 
 // --- 9. SHADOW ARMY CARD VISUALIZER ---
-const myCustomData = [
-    {
+const myCustomData = [{
         id: 1,
         title: "Igris The Bloodred",
         role: "Commander",
-        image: "https://i.pinimg.com/736x/0a/7f/ed/0a7fed8f8fe18015fd69cca586b2644f.jpg",
+        image: "assets/img/IgrisTheBloodRed.jfif",
         stats: "ATK: 940 | DEF: 820"
     },
     {
         id: 2,
         title: "Beru The Ant King",
         role: "Ant King",
-        image: "https://i.pinimg.com/736x/b0/6a/0b/b06a0b68f148c5cca65a66f2b021efd0.jpg",
+        image: "assets/img/BeruTheAntKing.jfif",
         stats: "ATK: 650 | DEF: 1200"
     },
     {
         id: 3,
         title: "Tusk The Shaman",
-        role: "Shaman Elementalist",
-        image: "https://i.pinimg.com/736x/75/cb/19/75cb1927d618eca9801a7d55e3f633ae.jpg",
+        role: "Dark Shaman",
+        image: "assets/img/TuskTheDarkShaman.jfif",
         stats: "ATK: 810 | DEF: 700"
     }
 ];
