@@ -10,6 +10,9 @@
 ## نکته:
 «نکرو-کور (Necro-Core) یک پروژه تمرینی معمولی یا سمپل کپی‌شده نیست؛ بلکه موتور گیمیفیکیشن زندگی واقعی من بر پایه استانداردهای دارک-فانتزی MMORPG (الهام‌گرفته از WoW و Solo Leveling) است. من این داشبورد را از صفر با وانیلا جاوااسکریپت (بدون فریمورک) طراحی و کدنویسی کردم تا چالش‌های واقعی توسعه فرانت‌اند—از جمله مدیریت وضعیت (State)، کنترل جریان رویدادها (Event Propagation)، و معماری دیتامحور DOM—را با نظم فردی، ورزش قهرمانی و مسیر شغلی‌ام پیوند بزنم.»
 
+--- 
+---
+---
 
 
 
@@ -118,6 +121,10 @@ cd Necro-Core
 ---
 
 ## Hint : “Necro-Core is not a generic tutorial clone or a boilerplated to-do app. It is my dedicated personal progression dashboard—crafted from scratch in pure Vanilla JavaScript—blending real-life mastery (engineering, athletics, and discipline) with authentic dark-fantasy MMORPG mechanics inspired by World of Warcraft & Solo Leveling. Built with zero dependencies to showcase core front-end fundamentals: robust state-driven DOM rendering, complex event flow control, and dynamic persistence.”
+
+---
+---
+---
 
 
 ## Project Description 📌
