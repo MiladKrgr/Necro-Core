@@ -382,30 +382,59 @@ const progressText = document.getElementById('achieve-progress-text')
 const achieveCriteriaData = [{
         id: 'crit_fe',
         name: 'Expert In Front-End',
-        rewardTitle: 'JS Sorcerer'
+        rewardTitle: 'JS Sorcerer',
+        subTasks: [
+            'Monthly Income: 100M Tomans',
+            'Mastering Js,Ts,& React Ecosystem',
+            'Skip 3 production-Grade Web Applications'
+        ]
     },
     {
         id: 'crit_bb',
         name: 'The IronMan',
-        rewardTitle: 'The Iron Beast'
+        rewardTitle: 'The Iron Beast',
+        subTasks: [
+            'Reach 93kg Bodyweight at 12% Body Fat',
+            'Skeletal Muscle Mass (SMM) Above 44kg',
+            '150-Day Zero-Cheat Nutrition & Training Streak'
+        ]
     },
     {
         id: 'crit_cal',
         name: 'Defiance of Earth',
-        rewardTitle: 'Gravity Defier'
+        rewardTitle: 'Gravity Defier',
+        subTasks: [
+            '100 Handstand Push-ups (Strict Form)',
+            '1,000 Clean Dead-Hang Pull-ups Volume',
+            'Flawless Body Control & Joint Mobility Mastery'
+        ]
+
     },
     {
         id: 'crit_man',
         name: 'High-Value Man',
-        rewardTitle: 'The Anchor'
+        rewardTitle: 'The Anchor',
+        subTasks: [
+            'Build an Unshakable Emotional & Life Anchor with Yasaman',
+            'Impenetrable Financial & Mental Shield for Family',
+            'Zero Tolerance for Indecision & Emotional Drift'
+        ]
+
     },
     {
         id: 'crit_ocd',
         name: 'Rep Apart The Inner Demon',
-        rewardTitle: 'The War Within'
+        rewardTitle: 'The War Within',
+        subTasks: [
+            'The 100-Day Zero-Reset Streak (No Mental/Task Restarts)',
+            'Extinction of Name-Lock & Paralyzing Mental Loops',
+            'The Frictionless Launch: Take Action in Under 60s'
+        ]
+
     }
 ];
 
+let activeCriteriaId = null;
 let completedCriteria = JSON.parse(localStorage.getItem('savedAchievementStatus')) || {};
 
 // Main function for updating and rendering achievement vigets 
@@ -419,34 +448,65 @@ function renderAchievements() {
     // looping on 5 Data mission 
 
     achieveCriteriaData.forEach(item => {
-        const isDone = !!completedCriteria[item.id];
+        const isDone = !!completedCriteria[item.id]
         if (isDone) completedCount++;
+
+        const isOpen = (activeCriteriaId === item.id);
+        const subTasksHtml = item.subTasks.map(task => `<li class="subtask-item">${task}</li>`).join('');
 
         // Create card element for mission 
         const card = document.createElement('div');
-        card.className = `criteria-item ${isDone ? 'completed' : '' }`;
-        card.innerHTML = `
-        <div class="criteria-info">
-        <span class="criteria-name">${item.name}</span>
-        </div>
-        <div class="criteria-status">${isDone ?'✓':''}</div>`;
 
-        // click event 
+        // ۱. کلاس جدید (اگه باز باشه، expanded هم می‌گیره)
+        card.className = `criteria-item ${isDone ? 'completed' : ''} ${isOpen ? 'expanded' : ''}`;
+
+        // ۲. ساختار HTML جدید (شامل هدر و لیست تسک‌ها)
+        card.innerHTML = `
+    <div class="criteria-header">
+        <div class="criteria-info">
+            <span class="criteria-name">${item.name}</span>
+            <span class="criteria-reward-title">[${item.rewardTitle}]</span>
+        </div>
+        <div class="criteria-status">${isDone ? '✓' : ''}</div>
+    </div>
+    ${isOpen ? `
+        <div class="criteria-details">
+            <ul class="subtask-list">
+                ${subTasksHtml}
+            </ul>
+        </div>
+    ` : ''}
+`;
+
+        // ۱. کلیک روی بدنه کارت فقط برای باز/بسته کردن آکاردئون
         card.addEventListener('click', () => {
-            toggleCriteria(item.id);
+            activeCriteriaId = (activeCriteriaId === item.id) ? null : item.id;
+            renderAchievements();
         });
+
+        // ۲. کلیک اختصاصی روی مربع تیک
+        const statusBtn = card.querySelector('.criteria-status');
+        if (statusBtn) {
+            statusBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // مانع انتشار کلیک به بدنه کارت میشه
+                toggleCriteria(item.id);
+            });
+        }
+
+        // ۳. فقط یک بار اضافه کردن به کانتینر
         criteriaContainer.appendChild(card);
-    });
+    }); // پایان حلقه forEach
+
+    // بخش محاسبه و آپدیت نوار پیشرفت (بیرون حلقه)
     const percent = (completedCount / achieveCriteriaData.length) * 100;
     if (progressFill) progressFill.style.width = `${percent}%`;
     if (progressText) progressText.textContent = `${completedCount} / ${achieveCriteriaData.length} Completed`;
-
-};
+}
 
 function toggleCriteria(id) {
     completedCriteria[id] = !completedCriteria[id];
 
-    localStorage.setItem('savedAchievementStatus',JSON.stringify(completedCriteria));
+    localStorage.setItem('savedAchievementStatus', JSON.stringify(completedCriteria));
 
     renderAchievements();
 }
