@@ -1013,7 +1013,8 @@ img {
 /* ==================== ACHIEVEMENT MODULE STYLES ==================== */
 .achievement-card {
     background: radial-gradient(circle at top left, #1a1528, #0d0e12 70%);
-    border: 2px solid #3d2b1f; /* بردر برنزی-سنگی سبک واو */
+    border: 2px solid #3d2b1f;
+    /* بردر برنزی-سنگی سبک واو */
     box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.6);
     border-radius: var(--radius-lg);
     padding: 1.8rem;
@@ -1034,7 +1035,8 @@ img {
     width: 64px;
     height: 64px;
     background: #000;
-    border: 2px solid #ffd100; /* طلایی واو */
+    border: 2px solid #ffd100;
+    /* طلایی واو */
     border-radius: 8px;
     display: flex;
     flex-direction: column;
@@ -1190,4 +1192,31 @@ img {
     border-color: #22c55e;
     color: #000;
     font-weight: bold;
+}
+
+/* هدر کارت: چینش افقی و فاصله مناسب */
+.criteria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+}
+
+/* بخش نام و تایتل پاداش */
+.criteria-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+/* تایتل پاداش اختصاصی با رنگ طلایی کلاسیک WoW */
+.criteria-reward-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #ffd100;
+    /* طلایی لجندری */
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 6px rgba(255, 209, 0, 0.3);
 }
