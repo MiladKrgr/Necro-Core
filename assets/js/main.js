@@ -374,3 +374,81 @@ function renderMyCards() {
 if (fetchBtn) {
     fetchBtn.addEventListener('click', renderMyCards);
 }
+
+const criteriaContainer = document.getElementById('criteria-grid')
+const progressFill = document.getElementById('achieve-progress-fill')
+const progressText = document.getElementById('achieve-progress-text')
+
+const achieveCriteriaData = [{
+        id: 'crit_fe',
+        name: 'Expert In Front-End',
+        rewardTitle: 'JS Sorcerer'
+    },
+    {
+        id: 'crit_bb',
+        name: 'The IronMan',
+        rewardTitle: 'The Iron Beast'
+    },
+    {
+        id: 'crit_cal',
+        name: 'Defiance of Earth',
+        rewardTitle: 'Gravity Defier'
+    },
+    {
+        id: 'crit_man',
+        name: 'High-Value Man',
+        rewardTitle: 'The Anchor'
+    },
+    {
+        id: 'crit_ocd',
+        name: 'Rep Apart The Inner Demon',
+        rewardTitle: 'The War Within'
+    }
+];
+
+let completedCriteria = JSON.parse(localStorage.getItem('savedAchievementStatus')) || {};
+
+// Main function for updating and rendering achievement vigets 
+
+function renderAchievements() {
+    if (!criteriaContainer) return
+    criteriaContainer.innerHTML = '';
+
+    let completedCount = 0;
+
+    // looping on 5 Data mission 
+
+    achieveCriteriaData.forEach(item => {
+        const isDone = !!completedCriteria[item.id];
+        if (isDone) completedCount++;
+
+        // Create card element for mission 
+        const card = document.createElement('div');
+        card.className = `criteria-item ${isDone ? 'completed' : '' }`;
+        card.innerHTML = `
+        <div class="criteria-info">
+        <span class="criteria-name">${item.name}</span>
+        </div>
+        <div class="criteria-status">${isDone ?'✓':''}</div>`;
+
+        // click event 
+        card.addEventListener('click', () => {
+            toggleCriteria(item.id);
+        });
+        criteriaContainer.appendChild(card);
+    });
+    const percent = (completedCount / achieveCriteriaData.length) * 100;
+    if (progressFill) progressFill.style.width = `${percent}%`;
+    if (progressText) progressText.textContent = `${completedCount} / ${achieveCriteriaData.length} Completed`;
+
+};
+
+function toggleCriteria(id) {
+    completedCriteria[id] = !completedCriteria[id];
+
+    localStorage.setItem('savedAchievementStatus',JSON.stringify(completedCriteria));
+
+    renderAchievements();
+}
+
+renderAchievements();

@@ -1009,3 +1009,185 @@ img {
     overflow: hidden;
     position: relative;
 }
+
+/* ==================== ACHIEVEMENT MODULE STYLES ==================== */
+.achievement-card {
+    background: radial-gradient(circle at top left, #1a1528, #0d0e12 70%);
+    border: 2px solid #3d2b1f; /* بردر برنزی-سنگی سبک واو */
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.6);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem;
+    position: relative;
+    font-family: var(--font-sans);
+}
+
+.achieve-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.achieve-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    background: #000;
+    border: 2px solid #ffd100; /* طلایی واو */
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(255, 209, 0, 0.2);
+    flex-shrink: 0;
+}
+
+.achieve-shield-icon {
+    font-size: 1.6rem;
+}
+
+.achieve-points {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #ffd100;
+    font-family: var(--font-mono);
+}
+
+.achieve-main-info {
+    flex-grow: 1;
+}
+
+.achieve-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.achieve-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffd100;
+    letter-spacing: 0.5px;
+}
+
+.achieve-reward {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.reward-title {
+    color: #00ffcc;
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+.achieve-desc {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 0.4rem 0 0.8rem;
+}
+
+/* نوار پیشرفت */
+.achieve-progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.achieve-progress-bar {
+    flex-grow: 1;
+    height: 12px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.achieve-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #9b111e, #ff2a42);
+    box-shadow: 0 0 8px rgba(255, 42, 66, 0.6);
+    transition: width 0.4s ease;
+}
+
+.achieve-progress-text {
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* شبکه ۵ معیار */
+.criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.criteria-item {
+    background: rgba(18, 19, 24, 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.criteria-item:hover {
+    border-color: #555;
+    background: rgba(26, 28, 35, 0.9);
+}
+
+.criteria-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.criteria-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+.criteria-title-badge {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    font-family: var(--font-mono);
+}
+
+.criteria-status {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #4b5563;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: transparent;
+    transition: all var(--transition);
+}
+
+/* وقتی تیک می‌خوره (مثل استایل اچیومنت WoW کامل‌شده) */
+.criteria-item.completed {
+    border-color: rgba(34, 197, 94, 0.4);
+    background: rgba(34, 197, 94, 0.05);
+}
+
+.criteria-item.completed .criteria-name {
+    color: #4ade80;
+}
+
+.criteria-item.completed .criteria-status {
+    background: #22c55e;
+    border-color: #22c55e;
+    color: #000;
+    font-weight: bold;
+}

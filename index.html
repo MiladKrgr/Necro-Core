@@ -72,19 +72,19 @@
                     <div class="slide">
                         <img src="assets/img/HeaderCarusel1.jpg" alt="Chamber Slide 2">
                         <div class="slide-caption">Realm Beta: Shadow Monarch</div>
-                    <div class="slide">
-                        <img src="assets/img/headercarusel3.jpeg" alt="Chamber Slide 3">
-                        <div class="slide-caption">Realm Gamma: The Awakening</div>
+                        <div class="slide">
+                            <img src="assets/img/headercarusel3.jpeg" alt="Chamber Slide 3">
+                            <div class="slide-caption">Realm Gamma: The Awakening</div>
+                        </div>
+                    </div>
+                    <button class="slider-btn prev" id="slider-prev">&#10094;</button>
+                    <button class="slider-btn next" id="slider-next">&#10095;</button>
+                    <div class="slider-dots" id="slider-dots">
+                        <span class="dot active" data-index="0"></span>
+                        <span class="dot" data-index="1"></span>
+                        <span class="dot" data-index="2"></span>
                     </div>
                 </div>
-                <button class="slider-btn prev" id="slider-prev">&#10094;</button>
-                <button class="slider-btn next" id="slider-next">&#10095;</button>
-                <div class="slider-dots" id="slider-dots">
-                    <span class="dot active" data-index="0"></span>
-                    <span class="dot" data-index="1"></span>
-                    <span class="dot" data-index="2"></span>
-                </div>
-            </div>
         </section>
 
         <!-- ==================== MAIN CONTENT ==================== -->
@@ -220,6 +220,43 @@
                 <div id="user-container" class="grid-container"></div>
 
             </section>
+
+            <!-- ==================== ACHIEVEMENT MODULE: THE INSANE ==================== -->
+            <section class="achievement-section section-spacer">
+                <div class="achievement-card">
+                    <!-- Shield & Points Header -->
+                    <div class="achieve-header">
+                        <div class="achieve-icon-wrapper">
+                            <span class="achieve-points">50</span>
+                            <div class="achieve-shield-icon">💀</div>
+                        </div>
+                        <div class="achieve-main-info">
+                            <div class="achieve-title-row">
+                                <h2 class="achieve-title">Insane in the Membrane</h2>
+                                <span class="achieve-reward">Reward: <span class="reward-title">[The
+                                        Insane]</span></span>
+                            </div>
+                            <p class="achieve-desc">Complete all 5 monumental feats to claim absolute mastery over
+                                reality and the mind.</p>
+
+                            <!-- Overall Progress Bar -->
+                            <div class="achieve-progress-wrapper">
+                                <div class="achieve-progress-bar">
+                                    <div class="achieve-progress-fill" id="achieve-progress-fill" style="width: 0%;">
+                                    </div>
+                                </div>
+                                <span class="achieve-progress-text" id="achieve-progress-text">0 / 5 Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Criteria List (The 5 Pillars) -->
+                    <div class="criteria-grid" id="criteria-grid">
+                        <!-- آیتم‌ها به صورت داینامیک یا دستی رندر می‌شوند -->
+                    </div>
+                </div>
+            </section>
+
 
             <!-- 4. Precision Countdown Timer Node -->
             <section class="module-section timer-module" id="timer-section">
