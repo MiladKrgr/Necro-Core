@@ -87,6 +87,119 @@ function applyDeactivatedState() {
     badgeActive.classList.add('badge-deactivated');
 }
 
+document.addEventListener('DOMContentLoaded', () => {
+    const itemForm = document.getElementById('item-form');
+    const itemImageInput = document.getElementById('item-image');
+    const itemSaveToggle = document.getElementById('item-save-toggle');
+    const mainHybridGrid = document.getElementById('main-hybrid-grid');
+
+
+    const STORAGE_KEY = `necro_core_gallery_items`;
+
+    loadSavedItems();
+
+    if (itemForm) {
+        itemForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const imageUrl = itemImageInput.value.trim();
+            const shouldSave = itemSaveToggle ? itemSaveToggle.checked : false;
+
+            if (!imageUrl) return;
+
+            const imgObj = new Image();
+            imgObj.src = imageUrl;
+
+            imgObj.onload = function () {
+                const width = this.naturalWidth;
+                const height = this.naturalHeight;
+
+                let sizeClass = 'item-square';
+                let dataType = 'horizontal';
+
+                if (height > width) {
+                    sizeClass = 'item-vertical';
+                    dataType = 'vertical';
+                } else if (width > height) {
+                    sizeClass = 'item-horizontal';
+                    dataType = 'horizontal';
+                }
+
+                const itemData = {
+                    url: imageUrl,
+                    id: `item_${Date.now()}`,
+                    sizeClass: sizeClass,
+                    dataType: dataType,
+                    tag: `Custom #${Date.now().toString().slice(-4)}`
+                };
+
+                appendGridItem(itemData);
+
+                if (shouldSave) {
+                    saveItemToLocalStorage(itemData);
+                }
+
+                itemForm.reset();
+            };
+
+            imgObj.onerror = function () {
+                alert('Url Is Wrong')
+            };
+
+        });
+    }
+
+    function appendGridItem(data) {
+        const div = document.createElement('div');
+        div.className = `grid-item ${data.sizeClass}`;
+        div.setAttribute('data-type', data.dataType);
+
+        div.innerHTML = `
+          <img src="${data.url}" alt="User Added Image" loading="lazy">
+            <span class="tag">${data.tag}</span>
+             <button type="button" class="grid-delete-btn" aria-label="Delete image">&times;</button>
+                `;
+
+        div.querySelector('.grid-delete-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            div.remove();
+            deleteItemFromLocalStorage(data.id);
+        })
+
+        const activeFilterBtn = document.querySelector('.filter-btn.active');
+        if (activeFilterBtn) {
+            const currentFilter = activeFilterBtn.getAttribute('data-filter');
+            if (currentFilter !== "all" && data.dataType !== currentFilter) {
+                div.style.opacity = "0.1";
+                div.style.filter = "grayscale(100%)";
+                div.style.pointerEvents = "none"
+            }
+        }
+
+        mainHybridGrid.appendChild(div);
+    }
+
+    function saveItemToLocalStorage(data) {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        saved.push(data);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+
+    }
+
+    function deleteItemFromLocalStorage(id) {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        const updated = saved.filter(item => item.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    }
+
+    function loadSavedItems() {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        saved.forEach(item => {
+            appendGridItem(item);
+        })
+    }
+});
+
+
 // دکمه تغییر فاز ارتش (Awaken Toggle)
 headerBtn.addEventListener('click', function () {
     if (armyStatus.status === 'Ready') {
@@ -133,15 +246,22 @@ purgeBtn.addEventListener('click', function () {
 // --- 5. HYBRID GRID FILTER ---
 filterBtn.forEach(button => {
     button.addEventListener('click', () => {
+        filterBtn.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
         const filterValues = button.getAttribute('data-filter');
 
-        gridItem.forEach(item => {
+        const currentGridItems = document.querySelectorAll('#main-hybrid-grid .grid-item');
+
+        currentGridItems.forEach(item => {
             if (filterValues === "all" || item.dataset.type === filterValues) {
                 item.style.opacity = "1";
                 item.style.filter = "none";
+                item.style.pointerEvents = "auto";
             } else {
                 item.style.opacity = "0.1";
                 item.style.filter = "grayscale(100%)";
+                item.style.pointerEvents = "none";
             }
         });
     });
@@ -611,105 +731,3 @@ if (vTrack) {
 
 
 // گرفتن دکمه ها از HTML 
-
-document.addEventListener('DOMContentLoaded', () => {
-    const itemForm = document.getElementById('item-form');
-    const itemImageInput = document.getElementById('item-image');
-    const itemSaveToggle = document.getElementById('item-save-toggle');
-    const mainHybridGrid = document.getElementById('main-hybrid-grid');
-
-
-    const STORAGE_KEY = `necro_core_gallery_items`;
-
-    loadSavedItems();
-
-    if (itemForm) {
-        itemForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const imageUrl = itemImageInput.value.trim();
-            const shouldSave = itemSaveToggle ? itemSaveToggle.checked : false;
-
-            if (!imageUrl) return;
-
-            const imgObj = new Image();
-            imgObj.src = imageUrl;
-
-            imgObj.onload = function () {
-                const width = this.naturalWidth;
-                const height = this.naturalHeight;
-
-                let sizeClass = 'item-square';
-                let dataType = 'horizontal';
-
-                if (height > width) {
-                    sizeClass = 'item-vertical';
-                    dataType = 'vertical';
-                } else if (width > height) {
-                    sizeClass = 'item-horizontal';
-                    dataType = 'horizontal';
-                }
-
-                const itemData = {
-                    url: imageUrl,
-                    id: `item_${Date.now()}`,
-                    sizeClass: sizeClass,
-                    dataType: dataType,
-                    tag: `Custom #${Date.now().toString().slice(-4)}`
-                };
-
-                appendGridItem(itemData);
-
-                if (shouldSave) {
-                    saveItemToLocalStorage(itemData);
-                }
-
-                itemForm.reset();
-            };
-
-            imgObj.onerror = function () {
-                alert('Url Is Wrong')
-            };
-
-        });
-    }
-
-    function appendGridItem(data) {
-        const div = document.createElement('div');
-        div.className = `grid-item ${data.sizeClass}`;
-        div.setAttribute('data-type', data.dataType);
-
-        div.innerHTML = `
-          <img src="${data.url}" alt="User Added Image" loading="lazy">
-            <span class="tag">${data.tag}</span>
-             <button type="button" class="grid-delete-btn" aria-label="Delete image">&times;</button>
-                `;
-
-        div.querySelector('.grid-delete-btn').addEventListener('click', (e) => {
-            e.preventDefault();
-            div.remove();
-            deleteItemFromLocalStorage(data.id);
-        })
-
-        mainHybridGrid.appendChild(div);
-    }
-
-    function saveItemToLocalStorage(data) {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        saved.push(data);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-
-    }
-
-    function deleteItemFromLocalStorage() {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        const updated = saved.filter(item => item.id !== id);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    }
-
-    function loadSavedItems() {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        saved.forEach(item => {
-            appendGridItem(item);
-        })
-    }
-});
