@@ -1025,6 +1025,8 @@ img {
     position: relative;
 }
 
+
+/* ==================== ACHIEVEMENT MODULE STYLES ==================== */
 .achievement-section {
     /* اعمال فونت فانتزی/وارکرافت فقط به این سکشن */
     font-family: 'Cinzel Decorative', 'WarcraftFantasy', serif;
@@ -1032,8 +1034,6 @@ img {
 
 
 }
-
-/* ==================== ACHIEVEMENT MODULE STYLES ==================== */
 .achievement-card {
     background: radial-gradient(circle at top left, #1a1528, #0d0e12 70%);
     border: 2px solid #3d2b1f;
@@ -1046,12 +1046,10 @@ img {
 }
 
 .achievement-title {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: block;
+   text-align: center;
     font-size: 1.9rem;
     padding-bottom: 3rem;
-    font-weight: 800;
     letter-spacing: 2px;
 
 
@@ -1062,6 +1060,11 @@ img {
     background-clip: text;
     color: transparent;
     /* پشتیبانی از مرورگرهای استاندارد */
+}
+
+.achievement-title::first-letter {
+    font-size: 4rem;
+    font-weight: 900;
 }
 
 .achieve-header {
