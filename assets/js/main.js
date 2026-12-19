@@ -510,6 +510,10 @@ function toggleCriteria(id) {
 
     renderAchievements();
 }
+// رندر اولیه هنگام بارگذاری صفحه
+renderAchievements();
+
+
 
 // ==================== VERTICAL MONOLITH CAROUSEL (INFINITE SEAMLESS ENGINE) ====================
 const vTrack = document.getElementById('v-carousel-track');
