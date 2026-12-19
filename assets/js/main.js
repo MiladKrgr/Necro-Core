@@ -511,4 +511,96 @@ function toggleCriteria(id) {
     renderAchievements();
 }
 
-renderAchievements();
+// ==================== VERTICAL MONOLITH CAROUSEL (INFINITE SEAMLESS ENGINE) ====================
+const vTrack = document.getElementById('v-carousel-track');
+const vPrevBtn = document.getElementById('v-prev');
+const vNextBtn = document.getElementById('v-next');
+const vWrapper = document.querySelector('.vertical-carousel-wrapper');
+
+if (vTrack) {
+    // ۱. کارت‌های اولیه رو می‌گیریم و یک سری از روشون کلون می‌کنیم تا چرخه کامل بسته بشه
+    const originalCards = Array.from(vTrack.children);
+    originalCards.forEach(card => {
+        const clone = card.cloneNode(true);
+        vTrack.appendChild(clone);
+    });
+
+    let currentY = 0;
+    const speed = 1; // سرعت حرکت یک‌دست (هرچی کمتر، نرم‌تر و سنگین‌تر)
+    let isPaused = false;
+    let animationFrameId = null;
+
+    // تابع محاسبه نیمه ارتفاع کل (نقطه ریست نامرئی)
+    function getResetThreshold() {
+        return vTrack.scrollHeight / 2;
+    }
+
+    // موتور حرکت پیوسته (Continuous Smooth Loop)
+    function scrollStep() {
+        if (!isPaused) {
+            currentY += speed;
+            const threshold = getResetThreshold();
+
+            // وقتی به نیمه رسید، بی سر و صدا ریست می‌شه به صفر بدون هیچ پرش بصری!
+            if (currentY >= threshold) {
+                currentY = 0;
+            } else if (currentY < 0) {
+                currentY = threshold - 1;
+            }
+
+            vTrack.style.transform = `translateY(-${currentY}px)`;
+        }
+        animationFrameId = requestAnimationFrame(scrollStep);
+    }
+
+    // استارت حلقه بی‌نهایت
+    animationFrameId = requestAnimationFrame(scrollStep);
+
+    // توقف هنگام هاور موس روی بخش کاروسل
+    if (vWrapper) {
+        vWrapper.addEventListener('mouseenter', () => {
+            isPaused = true;
+        });
+        vWrapper.addEventListener('mouseleave', () => {
+            isPaused = false;
+        });
+
+        // اسکرول با چرخ موس (Wheel) به صورت نرم
+        vWrapper.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const threshold = getResetThreshold();
+            currentY += e.deltaY * 0.6; // حساسیت چرخ موس
+
+            if (currentY >= threshold) currentY -= threshold;
+            if (currentY < 0) currentY += threshold;
+
+            vTrack.style.transform = `translateY(-${currentY}px)`;
+        }, {
+            passive: false
+        });
+    }
+
+    // دکمه Next: یک کارت جلوتر هل میده
+    if (vNextBtn) {
+        vNextBtn.addEventListener('click', () => {
+            const firstCard = vTrack.querySelector('.v-card');
+            const step = firstCard ? (firstCard.offsetHeight + 20) : 160;
+            const threshold = getResetThreshold();
+            currentY += step;
+            if (currentY >= threshold) currentY -= threshold;
+            vTrack.style.transform = `translateY(-${currentY}px)`;
+        });
+    }
+
+    // دکمه Prev: یک کارت عقب‌تر میاره
+    if (vPrevBtn) {
+        vPrevBtn.addEventListener('click', () => {
+            const firstCard = vTrack.querySelector('.v-card');
+            const step = firstCard ? (firstCard.offsetHeight + 20) : 160;
+            const threshold = getResetThreshold();
+            currentY -= step;
+            if (currentY < 0) currentY += threshold;
+            vTrack.style.transform = `translateY(-${currentY}px)`;
+        });
+    }
+}

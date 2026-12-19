@@ -520,16 +520,9 @@ img {
     border-radius: var(--radius-lg);
     background: var(--bg-surface);
     padding: 1rem;
+
 }
 
-.vertical-carousel-track {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    height: 100%;
-    overflow-y: auto;
-    scroll-behavior: smooth;
-}
 
 .vertical-carousel-track::-webkit-scrollbar {
     width: 6px;
@@ -539,6 +532,15 @@ img {
     background: var(--border-color);
     border-radius: 3px;
 }
+
+#v-carousel-track {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    will-change: transform;
+    transition: transform 0.9s ease-in-out;
+}
+
 
 .v-card {
     display: flex;
