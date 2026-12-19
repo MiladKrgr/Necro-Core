@@ -1,3 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap');
+
+@font-face {
+    font-family: 'WarcraftFantasy';
+    src: url('../fonts/warcraft-font.woff2') format('woff2');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+    /* بارگذاری بهینه بدون مسدود کردن رندر صفحه */
+}
+
+
+
 /* ==================== 1. DESIGN TOKENS & VARIABLES ==================== */
 :root {
     --bg-primary: #0a0a0c;
@@ -813,8 +826,8 @@ img {
 
 /* ==================== SECTION SPACER (Breathing Room) ==================== */
 .section-spacer {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
 }
 
 /* برای اینکه هیرو (Hero) خیلی زیاد از بالا فاصله نگیرد */
@@ -1012,6 +1025,14 @@ img {
     position: relative;
 }
 
+.achievement-section {
+    /* اعمال فونت فانتزی/وارکرافت فقط به این سکشن */
+    font-family: 'Cinzel Decorative', 'WarcraftFantasy', serif;
+    /* font-family: 'Cinzel', serif; */
+
+
+}
+
 /* ==================== ACHIEVEMENT MODULE STYLES ==================== */
 .achievement-card {
     background: radial-gradient(circle at top left, #1a1528, #0d0e12 70%);
@@ -1021,7 +1042,26 @@ img {
     border-radius: var(--radius-lg);
     padding: 1.8rem;
     position: relative;
-    font-family: var(--font-sans);
+
+}
+
+.achievement-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.9rem;
+    padding-bottom: 3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+
+    /* گرادینت نارنجی و طلایی */
+    background: linear-gradient(135deg, #ff6a00 0%, #ffb300 50%, #ffd700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    /* پشتیبانی از مرورگرهای استاندارد */
 }
 
 .achieve-header {
