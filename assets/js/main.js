@@ -732,4 +732,4 @@ if (vTrack) {
 
 // گرفتن دکمه ها از HTML 
 
-const name = 'Milad';
+const name = 'Milad';;;
