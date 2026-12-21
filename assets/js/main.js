@@ -46,7 +46,7 @@ const armyStatus = {
     status: 'Ready'
 };
 
-// خواندن وضعیت اولیه از کشوی مرورگر (LocalStorage)
+// Ø®ÙˆØ§Ù†Ø¯Ù† ÙˆØ¶Ø¹ÛŒØª Ø§ÙˆÙ„ÛŒÙ‡ Ø§Ø² Ú©Ø´ÙˆÛŒ Ù…Ø±ÙˆØ±Ú¯Ø± (LocalStorage)
 const savedStatus = localStorage.getItem('savedArmyStatus');
 
 if (savedStatus) {
@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// دکمه تغییر فاز ارتش (Awaken Toggle)
+// Ø¯Ú©Ù…Ù‡ ØªØºÛŒÛŒØ± ÙØ§Ø² Ø§Ø±ØªØ´ (Awaken Toggle)
 headerBtn.addEventListener('click', function () {
     if (armyStatus.status === 'Ready') {
         applyAwakenedState();
@@ -577,17 +577,17 @@ function renderAchievements() {
         // Create card element for mission 
         const card = document.createElement('div');
 
-        // ۱. کلاس جدید (اگه باز باشه، expanded هم می‌گیره)
+        // Û±. Ú©Ù„Ø§Ø³ Ø¬Ø¯ÛŒØ¯ (Ø§Ú¯Ù‡ Ø¨Ø§Ø² Ø¨Ø§Ø´Ù‡ØŒ expanded Ù‡Ù… Ù…ÛŒâ€ŒÚ¯ÛŒØ±Ù‡)
         card.className = `criteria-item ${isDone ? 'completed' : ''} ${isOpen ? 'expanded' : ''}`;
 
-        // ۲. ساختار HTML جدید (شامل هدر و لیست تسک‌ها)
+        // Û². Ø³Ø§Ø®ØªØ§Ø± HTML Ø¬Ø¯ÛŒØ¯ (Ø´Ø§Ù…Ù„ Ù‡Ø¯Ø± Ùˆ Ù„ÛŒØ³Øª ØªØ³Ú©â€ŒÙ‡Ø§)
         card.innerHTML = `
     <div class="criteria-header">
         <div class="criteria-info">
             <span class="criteria-name">${item.name}</span>
             <span class="criteria-reward-title">[${item.rewardTitle}]</span>
         </div>
-        <div class="criteria-status">${isDone ? '✓' : ''}</div>
+        <div class="criteria-status">${isDone ? 'âœ“' : ''}</div>
     </div>
     ${isOpen ? `
         <div class="criteria-details">
@@ -598,26 +598,26 @@ function renderAchievements() {
     ` : ''}
 `;
 
-        // ۱. کلیک روی بدنه کارت فقط برای باز/بسته کردن آکاردئون
+        // Û±. Ú©Ù„ÛŒÚ© Ø±ÙˆÛŒ Ø¨Ø¯Ù†Ù‡ Ú©Ø§Ø±Øª ÙÙ‚Ø· Ø¨Ø±Ø§ÛŒ Ø¨Ø§Ø²/Ø¨Ø³ØªÙ‡ Ú©Ø±Ø¯Ù† Ø¢Ú©Ø§Ø±Ø¯Ø¦ÙˆÙ†
         card.addEventListener('click', () => {
             activeCriteriaId = (activeCriteriaId === item.id) ? null : item.id;
             renderAchievements();
         });
 
-        // ۲. کلیک اختصاصی روی مربع تیک
+        // Û². Ú©Ù„ÛŒÚ© Ø§Ø®ØªØµØ§ØµÛŒ Ø±ÙˆÛŒ Ù…Ø±Ø¨Ø¹ ØªÛŒÚ©
         const statusBtn = card.querySelector('.criteria-status');
         if (statusBtn) {
             statusBtn.addEventListener('click', (e) => {
-                e.stopPropagation(); // مانع انتشار کلیک به بدنه کارت میشه
+                e.stopPropagation(); // Ù…Ø§Ù†Ø¹ Ø§Ù†ØªØ´Ø§Ø± Ú©Ù„ÛŒÚ© Ø¨Ù‡ Ø¨Ø¯Ù†Ù‡ Ú©Ø§Ø±Øª Ù…ÛŒØ´Ù‡
                 toggleCriteria(item.id);
             });
         }
 
-        // ۳. فقط یک بار اضافه کردن به کانتینر
+        // Û³. ÙÙ‚Ø· ÛŒÚ© Ø¨Ø§Ø± Ø§Ø¶Ø§ÙÙ‡ Ú©Ø±Ø¯Ù† Ø¨Ù‡ Ú©Ø§Ù†ØªÛŒÙ†Ø±
         criteriaContainer.appendChild(card);
-    }); // پایان حلقه forEach
+    }); // Ù¾Ø§ÛŒØ§Ù† Ø­Ù„Ù‚Ù‡ forEach
 
-    // بخش محاسبه و آپدیت نوار پیشرفت (بیرون حلقه)
+    // Ø¨Ø®Ø´ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ùˆ Ø¢Ù¾Ø¯ÛŒØª Ù†ÙˆØ§Ø± Ù¾ÛŒØ´Ø±ÙØª (Ø¨ÛŒØ±ÙˆÙ† Ø­Ù„Ù‚Ù‡)
     const percent = (completedCount / achieveCriteriaData.length) * 100;
     if (progressFill) progressFill.style.width = `${percent}%`;
     if (progressText) progressText.textContent = `${completedCount} / ${achieveCriteriaData.length} Completed`;
@@ -630,7 +630,7 @@ function toggleCriteria(id) {
 
     renderAchievements();
 }
-// رندر اولیه هنگام بارگذاری صفحه
+// Ø±Ù†Ø¯Ø± Ø§ÙˆÙ„ÛŒÙ‡ Ù‡Ù†Ú¯Ø§Ù… Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ ØµÙØ­Ù‡
 renderAchievements();
 
 
@@ -642,7 +642,7 @@ const vNextBtn = document.getElementById('v-next');
 const vWrapper = document.querySelector('.vertical-carousel-wrapper');
 
 if (vTrack) {
-    // ۱. کارت‌های اولیه رو می‌گیریم و یک سری از روشون کلون می‌کنیم تا چرخه کامل بسته بشه
+    // Û±. Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ø§ÙˆÙ„ÛŒÙ‡ Ø±Ùˆ Ù…ÛŒâ€ŒÚ¯ÛŒØ±ÛŒÙ… Ùˆ ÛŒÚ© Ø³Ø±ÛŒ Ø§Ø² Ø±ÙˆØ´ÙˆÙ† Ú©Ù„ÙˆÙ† Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ… ØªØ§ Ú†Ø±Ø®Ù‡ Ú©Ø§Ù…Ù„ Ø¨Ø³ØªÙ‡ Ø¨Ø´Ù‡
     const originalCards = Array.from(vTrack.children);
     originalCards.forEach(card => {
         const clone = card.cloneNode(true);
@@ -650,22 +650,22 @@ if (vTrack) {
     });
 
     let currentY = 0;
-    const speed = 1; // سرعت حرکت یک‌دست (هرچی کمتر، نرم‌تر و سنگین‌تر)
+    const speed = 1; // Ø³Ø±Ø¹Øª Ø­Ø±Ú©Øª ÛŒÚ©â€ŒØ¯Ø³Øª (Ù‡Ø±Ú†ÛŒ Ú©Ù…ØªØ±ØŒ Ù†Ø±Ù…â€ŒØªØ± Ùˆ Ø³Ù†Ú¯ÛŒÙ†â€ŒØªØ±)
     let isPaused = false;
     let animationFrameId = null;
 
-    // تابع محاسبه نیمه ارتفاع کل (نقطه ریست نامرئی)
+    // ØªØ§Ø¨Ø¹ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù†ÛŒÙ…Ù‡ Ø§Ø±ØªÙØ§Ø¹ Ú©Ù„ (Ù†Ù‚Ø·Ù‡ Ø±ÛŒØ³Øª Ù†Ø§Ù…Ø±Ø¦ÛŒ)
     function getResetThreshold() {
         return vTrack.scrollHeight / 2;
     }
 
-    // موتور حرکت پیوسته (Continuous Smooth Loop)
+    // Ù…ÙˆØªÙˆØ± Ø­Ø±Ú©Øª Ù¾ÛŒÙˆØ³ØªÙ‡ (Continuous Smooth Loop)
     function scrollStep() {
         if (!isPaused) {
             currentY += speed;
             const threshold = getResetThreshold();
 
-            // وقتی به نیمه رسید، بی سر و صدا ریست می‌شه به صفر بدون هیچ پرش بصری!
+            // ÙˆÙ‚ØªÛŒ Ø¨Ù‡ Ù†ÛŒÙ…Ù‡ Ø±Ø³ÛŒØ¯ØŒ Ø¨ÛŒ Ø³Ø± Ùˆ ØµØ¯Ø§ Ø±ÛŒØ³Øª Ù…ÛŒâ€ŒØ´Ù‡ Ø¨Ù‡ ØµÙØ± Ø¨Ø¯ÙˆÙ† Ù‡ÛŒÚ† Ù¾Ø±Ø´ Ø¨ØµØ±ÛŒ!
             if (currentY >= threshold) {
                 currentY = 0;
             } else if (currentY < 0) {
@@ -677,10 +677,10 @@ if (vTrack) {
         animationFrameId = requestAnimationFrame(scrollStep);
     }
 
-    // استارت حلقه بی‌نهایت
+    // Ø§Ø³ØªØ§Ø±Øª Ø­Ù„Ù‚Ù‡ Ø¨ÛŒâ€ŒÙ†Ù‡Ø§ÛŒØª
     animationFrameId = requestAnimationFrame(scrollStep);
 
-    // توقف هنگام هاور موس روی بخش کاروسل
+    // ØªÙˆÙ‚Ù Ù‡Ù†Ú¯Ø§Ù… Ù‡Ø§ÙˆØ± Ù…ÙˆØ³ Ø±ÙˆÛŒ Ø¨Ø®Ø´ Ú©Ø§Ø±ÙˆØ³Ù„
     if (vWrapper) {
         vWrapper.addEventListener('mouseenter', () => {
             isPaused = true;
@@ -689,11 +689,11 @@ if (vTrack) {
             isPaused = false;
         });
 
-        // اسکرول با چرخ موس (Wheel) به صورت نرم
+        // Ø§Ø³Ú©Ø±ÙˆÙ„ Ø¨Ø§ Ú†Ø±Ø® Ù…ÙˆØ³ (Wheel) Ø¨Ù‡ ØµÙˆØ±Øª Ù†Ø±Ù…
         vWrapper.addEventListener('wheel', (e) => {
             e.preventDefault();
             const threshold = getResetThreshold();
-            currentY += e.deltaY * 0.6; // حساسیت چرخ موس
+            currentY += e.deltaY * 0.6; // Ø­Ø³Ø§Ø³ÛŒØª Ú†Ø±Ø® Ù…ÙˆØ³
 
             if (currentY >= threshold) currentY -= threshold;
             if (currentY < 0) currentY += threshold;
@@ -704,7 +704,7 @@ if (vTrack) {
         });
     }
 
-    // دکمه Next: یک کارت جلوتر هل میده
+    // Ø¯Ú©Ù…Ù‡ Next: ÛŒÚ© Ú©Ø§Ø±Øª Ø¬Ù„ÙˆØªØ± Ù‡Ù„ Ù…ÛŒØ¯Ù‡
     if (vNextBtn) {
         vNextBtn.addEventListener('click', () => {
             const firstCard = vTrack.querySelector('.v-card');
@@ -716,7 +716,7 @@ if (vTrack) {
         });
     }
 
-    // دکمه Prev: یک کارت عقب‌تر میاره
+    // Ø¯Ú©Ù…Ù‡ Prev: ÛŒÚ© Ú©Ø§Ø±Øª Ø¹Ù‚Ø¨â€ŒØªØ± Ù…ÛŒØ§Ø±Ù‡
     if (vPrevBtn) {
         vPrevBtn.addEventListener('click', () => {
             const firstCard = vTrack.querySelector('.v-card');
@@ -729,7 +729,3 @@ if (vTrack) {
     }
 }
 
-
-// گرفتن دکمه ها از HTML 
-
-const name = 'Milad';;;
