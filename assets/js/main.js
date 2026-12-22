@@ -293,6 +293,7 @@ function applyDeactivatedState() {
     badgeActive.classList.add('badge-deactivated');
 }
 
+// همگام سازی وضعیت اولیه با مقدار ذخیره شده در مرورگر
 if (savedStatus) {
     armyStatus.status = savedStatus;
 
@@ -301,6 +302,7 @@ if (savedStatus) {
     }
 }
 
+// رویداد کلیک دکمه هدر برای تغییر وضعیت ارتش
 headerBtn.addEventListener('click', function () {
     if (armyStatus.status === 'Ready') {
         applyAwakenedState();
@@ -313,11 +315,22 @@ headerBtn.addEventListener('click', function () {
     }
 });
 
+
+/* --------------------------------------------------------------------------
+2. تغییر تم سایت (Theme Switcher)
+هدف : فعال/غیرفعال کردن حالت دارک مود با تاگل کردن کلاس روی کانتینر اصلی
+-------------------------------------------------------------------------- */
 themeSwitch.addEventListener('click', function (e) {
     e.preventDefault();
     siteWrapper.classList.toggle('dark-mode');
 });
 
+/* --------------------------------------------------------------------------
+3. ترمینال و تزریق المان (Terminal Screen & DOM Injection)
+هدف : اضافه کردن متن اینپوت به صفحه ترمینال با کلیک یا کلید Enter و دکمه پاکسازی
+-------------------------------------------------------------------------- */
+
+// تزریق متن به ترمینال
 injectBtn.addEventListener('click', function () {
     const textInput = labInput.value.trim();
     if (textInput === "") return;
@@ -328,16 +341,23 @@ injectBtn.addEventListener('click', function () {
     labInput.value = "";
 });
 
+
+// ارسال با اینتر
 labInput.addEventListener('keydown', function (event) {
     if (event.key === "Enter") {
         injectBtn.click();
     }
 });
 
+// پاکسازی تمام خروجی‌های ترمینال
 purgeBtn.addEventListener('click', function () {
     terminal.innerHTML = "";
 });
 
+/* --------------------------------------------------------------------------
+4. فیلتر گالری تصاویر (Visuals Grid Filter)
+هدف : فیلتر کردن تصاویر گرید بر اساس دیتا-اتریبیوت (همه، افقی یا عمودی)
+-------------------------------------------------------------------------- */
 filterBtn.forEach(button => {
     button.addEventListener('click', () => {
         const filterValues = button.getAttribute('data-filter');
