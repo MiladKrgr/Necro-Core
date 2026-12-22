@@ -2,23 +2,30 @@
 <html lang="en">
 
 <head>
+    <!-- ==================== META & VIEWPORT CONFIG ==================== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Necro-Core</title>
+
+    <!-- ==================== STYLESHEETS & TYPOGRAPHY ==================== -->
     <link rel="stylesheet" href="assets/styles/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
-
 </head>
 
 <body>
+    <!-- رپر اصلی پروژه جهت مدیریت لایه‌بندی و اسکرول کلی -->
     <div class="site-wrapper">
-        <!-- ==================== HEADER & NAVBAR ==================== -->
+
+        <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+        <!-- هدر اصلی، ناوبری ماژولار و کنترل‌های سراسری (تغییر تم) -->
         <header class="main-header">
             <div class="header-container">
+                <!-- لوگو و برند اختصاصی پادشاه سایه‌ها -->
                 <a href="#" class="brand-logo">
                     <span class="logo-accent">NECRO</span>-MONARCH
                 </a>
 
+                <!-- منوی ناوبری اصلی همراه با دراپ‌داون پروتکل‌ها -->
                 <nav class="navbar" id="main-nav">
                     <ul class="nav-list">
                         <li class="nav-item"><a href="#hero" class="nav-link">Domain</a></li>
@@ -38,8 +45,8 @@
                     </ul>
                 </nav>
 
+                <!-- اکشن‌های هدر: دکمه تغییر تم بدون جاوااسکریپت و دکمه بیداری سیستم -->
                 <div class="header-actions">
-                    <!-- Pure CSS Theme Switch Toggle Label -->
                     <label for="theme-toggle" class="theme-switch" title="Toggle Theme (Pure CSS)">
                         <span class="switch-icon sun">☀️</span>
                         <span class="switch-icon moon">🌙</span>
@@ -50,49 +57,65 @@
             </div>
         </header>
 
-        <!-- ==================== HERO SECTION & SLIDER ==================== -->
+
+        <!-- ==================== 2. HERO SECTION & SLIDER CHAMBER ==================== -->
+        <!-- بخش هیرو: معرفی سیستم، فراخوان برای اقدام (CTA) و اسلایدر تعاملی محوری -->
         <section class="hero-section" id="hero">
+            <!-- محتوای متنی هیرو -->
             <div class="hero-content">
                 <span class="badge" id="badge">Frozen Arc: Deactive</span>
-                <h1 class="hero-title" id="hero-title">Rule The Code, <span class="highlight">Command The Shadows</span>
+                <h1 class="hero-title" id="hero-title">
+                    Rule The Code, <span class="highlight">Command The Shadows</span>
                 </h1>
-                <p class="hero-desc" id="hero-desc">The ultimate modular proving ground for DOM manipulation,
-                    asynchronous mechanics, and raw UI domination.</p>
+                <p class="hero-desc" id="hero-desc">
+                    The ultimate modular proving ground for DOM manipulation,
+                    asynchronous mechanics, and raw UI domination.
+                </p>
                 <div class="hero-cta-group">
                     <button class="btn btn-primary" id="hero-btn-primary">Initialize Test</button>
                     <button class="btn btn-secondary" id="hero-btn-secondary">Log State</button>
                 </div>
             </div>
 
-            <!-- Hero Slider Component (Ready for JS Control) -->
+            <!-- اسلایدر اصلی هیرو با کنترل‌های دستی، ناوبری نقطه‌ای و ترک حرکتی -->
             <div class="hero-slider-chamber" id="hero-slider">
                 <div class="slider-track" id="hero-slider-track">
+                    <!-- اسلاید اول (پیش‌فرض فعال) -->
                     <div class="slide active">
                         <img src="assets/img/SadhowMonarch.jpg" alt="Chamber Slide 1">
                         <div class="slide-caption">Realm Alpha: Cold Boot</div>
                     </div>
+                    <!-- اسلاید دوم -->
                     <div class="slide">
                         <img src="assets/img/HeaderCarusel1.jpg" alt="Chamber Slide 2">
                         <div class="slide-caption">Realm Beta: Shadow Monarch</div>
-                        <div class="slide">
-                            <img src="assets/img/headercarusel3.jpeg" alt="Chamber Slide 3">
-                            <div class="slide-caption">Realm Gamma: The Awakening</div>
-                        </div>
                     </div>
-                    <button class="slider-btn prev" id="slider-prev">&#10094;</button>
-                    <button class="slider-btn next" id="slider-next">&#10095;</button>
-                    <div class="slider-dots" id="slider-dots">
-                        <span class="dot active" data-index="0"></span>
-                        <span class="dot" data-index="1"></span>
-                        <span class="dot" data-index="2"></span>
+                    <!-- اسلاید سوم -->
+                    <div class="slide">
+                        <img src="assets/img/headercarusel3.jpeg" alt="Chamber Slide 3">
+                        <div class="slide-caption">Realm Gamma: The Awakening</div>
                     </div>
                 </div>
+
+                <!-- دکمه‌های ناوبری قبلی / بعدی اسلایدر هیرو -->
+                <button class="slider-btn prev" id="slider-prev">&#10094;</button>
+                <button class="slider-btn next" id="slider-next">&#10095;</button>
+
+                <!-- نشانگرهای نقطه‌ای وضعیت اسلاید فعال -->
+                <div class="slider-dots" id="slider-dots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
         </section>
 
-        <!-- ==================== MAIN CONTENT ==================== -->
+
+        <!-- ==================== 3. MAIN CONTENT MODULES ==================== -->
+        <!-- محتوای اصلی تعاملی شامل کاروسل‌ها، گرید ماتریس، اچیومنت، تایمر و ترمینال -->
         <main class="main-content">
 
-            <!-- 1. Horizontal Carousel -->
+            <!-- بخش ۳.۱: کاروسل افقی بصری -->
             <section class="module-section" id="carousel-horizontal">
                 <div class="section-header">
                     <h2>Horizontal Visuals Carousel</h2>
@@ -131,7 +154,7 @@
                 </div>
             </section>
 
-            <!-- 2. Vertical Carousel Chamber -->
+            <!-- بخش ۳.۲: کاروسل عمودی یکپارچه (Monolith) -->
             <section class="module-section" id="carousel-vertical">
                 <div class="section-header">
                     <h2>Vertical Monolith Carousel</h2>
@@ -170,10 +193,11 @@
                 </div>
             </section>
 
-            <!-- 3. Dynamic Hybrid Grid (Horizontal + Vertical Photos) -->
+            <!-- بخش ۳.۳: ماتریس هیبریدی گرید (فیلترگذاری و تزریق تصاویر) -->
             <section class="module-section" id="gallery-grid">
                 <div class="section-header">
                     <h2>Hybrid Matrix Grid (Dense Masonry Layout)</h2>
+                    <!-- فیلترهای نمایش بر اساس جهت تصویر -->
                     <div class="filter-group" id="grid-filter-group">
                         <button class="filter-btn active" data-filter="all">All</button>
                         <button class="filter-btn" data-filter="horizontal">Horizontal</button>
@@ -181,6 +205,7 @@
                     </div>
                 </div>
 
+                <!-- شبکه مشبک تصاویر -->
                 <div class="hybrid-grid" id="main-hybrid-grid">
                     <div class="grid-item item-horizontal" data-type="horizontal">
                         <img src="assets/img/yuta2.png" alt="Grid Horizontal 1">
@@ -207,9 +232,10 @@
                         <span class="tag">Block #2</span>
                     </div>
                 </div>
+
+                <!-- فرم ثبت و ذخیره‌سازی داده‌های تصویر جدید -->
                 <form id="item-form">
                     <input type="text" id="item-image" placeholder="Image's URL" required>
-                    <!-- چک‌باکس جدید انتخاب وضعیت سیو -->
                     <label class="save-toggle-label">
                         <input type="checkbox" id="item-save-toggle">
                         <span>Save in library</span>
@@ -218,20 +244,18 @@
                 </form>
             </section>
 
-            <section>
+            <!-- بخش ۳.۴: کانتینر داینامیک کاربران / کارت‌های تزریقی -->
+            <section class="module-section user-section">
                 <div id="user-container" class="grid-container"></div>
-
             </section>
 
-            <!-- ==================== ACHIEVEMENT MODULE: THE INSANE ==================== -->
+            <!-- بخش ۳.۵: سیستم اچیومنت و ردیابی دستاوردها (The Insane) -->
             <section class="achievement-section">
                 <div class="achievement-title">
-                    <h2>
-                        Achievements
-                    </h2>
+                    <h2>Achievements</h2>
                 </div>
                 <div class="achievement-card">
-                    <!-- Shield & Points Header -->
+                    <!-- هدر کارت اچیومنت: امتیازات، شیلد و مشخصات دستاورد -->
                     <div class="achieve-header">
                         <div class="achieve-icon-wrapper">
                             <span class="achieve-points">50</span>
@@ -240,38 +264,37 @@
                         <div class="achieve-main-info">
                             <div class="achieve-title-row">
                                 <h2 class="achieve-title">Insane in the Membrane</h2>
-                                <span class="achieve-reward">Reward: <span class="reward-title">[The
-                                        Insane]</span></span>
+                                <span class="achieve-reward">Reward: <span class="reward-title">[The Insane]</span></span>
                             </div>
-                            <p class="achieve-desc">Complete all 5 monumental feats to claim absolute mastery over
-                                reality and the mind.</p>
+                            <p class="achieve-desc">
+                                Complete all 5 monumental feats to claim absolute mastery over reality and the mind.
+                            </p>
 
-                            <!-- Overall Progress Bar -->
+                            <!-- نوار پیشرفت کلی دستاورد -->
                             <div class="achieve-progress-wrapper">
                                 <div class="achieve-progress-bar">
-                                    <div class="achieve-progress-fill" id="achieve-progress-fill" style="width: 0%;">
-                                    </div>
+                                    <div class="achieve-progress-fill" id="achieve-progress-fill" style="width: 0%;"></div>
                                 </div>
                                 <span class="achieve-progress-text" id="achieve-progress-text">0 / 5 Completed</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Criteria List (The 5 Pillars) -->
+                    <!-- گرید رندر معیارهای ۵‌گانه توسط جاوااسکریپت -->
                     <div class="criteria-grid" id="criteria-grid">
-                        <!-- آیتم‌ها به صورت داینامیک یا دستی رندر می‌شوند -->
+                        <!-- آیتم‌ها به صورت داینامیک توسط JS رندر می‌شوند -->
                     </div>
                 </div>
             </section>
 
-
-            <!-- 4. Precision Countdown Timer Node -->
+            <!-- بخش ۳.۶: ماژول شمارش معکوس و زمان‌سنج ماموریت -->
             <section class="module-section timer-module" id="timer-section">
                 <div class="timer-box">
                     <div class="timer-header">
                         <h2>Mission CountDown</h2>
                         <p>Target Target Timeline: 241 Days / Arc Phase</p>
                     </div>
+                    <!-- نمایشگر بلوک‌های زمانی -->
                     <div class="countdown-display" id="countdown-display">
                         <div class="time-block">
                             <span class="time-val" id="days-val">241</span>
@@ -290,6 +313,7 @@
                             <span class="time-label">Seconds</span>
                         </div>
                     </div>
+                    <!-- کنترل‌های کنشگر تایمر -->
                     <div class="timer-controls">
                         <button class="btn btn-primary" id="timer-start-btn">Start Arc Clock</button>
                         <button class="btn btn-secondary" id="timer-pause-btn">Pause</button>
@@ -298,12 +322,13 @@
                 </div>
             </section>
 
-            <!-- 5. JS Interactive Testing Playground / Dynamic Console Output -->
+            <!-- بخش ۳.۷: آزمایشگاه تعاملی و ترمینال شبیه‌سازی استیت -->
             <section class="module-section lab-module" id="js-lab">
                 <div class="section-header">
                     <h2>JS Laboratory & State Terminal</h2>
                 </div>
                 <div class="lab-grid">
+                    <!-- ورودی و پشته دکمه‌های کنترل فرامین -->
                     <div class="lab-controls">
                         <input type="text" id="lab-input" placeholder="Type payload to inject..." class="form-input">
                         <div class="lab-btn-stack">
@@ -312,6 +337,7 @@
                             <button class="btn btn-danger" id="clear-term-btn">Purge Terminal</button>
                         </div>
                     </div>
+                    <!-- صفحه نمایش خروجی ترمینال کنسول -->
                     <div class="lab-terminal" id="terminal-screen">
                         <p class="term-line">> Necro-System initialized.</p>
                         <p class="term-line">> Ready for JavaScript mastery tests.</p>
@@ -321,7 +347,9 @@
 
         </main>
 
-        <!-- ==================== FOOTER ==================== -->
+
+        <!-- ==================== 4. FOOTER ==================== -->
+        <!-- فوتر پروژه: امضای توسعه‌دهنده، لینک‌های ناوبری سریع و وضعیت آنلاین سیستم -->
         <footer class="main-footer">
             <div class="footer-container">
                 <div class="footer-brand">
@@ -346,9 +374,10 @@
                 <p>&copy; 2026 Necro-Core Architecture. Built for pure JS dom manipulation.</p>
             </div>
         </footer>
+
     </div>
 
-    <!-- JS File to be crafted by Wilad -->
+    <!-- اسکریپت جاوااسکریپت اختصاصی منطق دام و تعاملات هسته نکرومنسر -->
     <script src="assets/js/main.js"></script>
 </body>
 
