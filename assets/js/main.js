@@ -374,6 +374,10 @@ filterBtn.forEach(button => {
     });
 });
 
+/* --------------------------------------------------------------------------
+5. شمارش معکوس و تایمر (Countdown Timer Engine)
+هدف : محاسبه زمان باقیمانده تا تارگت، ذخیره استیت در LocalStorage و کنترل شروع/مکث
+-------------------------------------------------------------------------- */
 function updateDisplay() {
     const targetDate = new Date("2027-05-15T00:00:00").getTime();
     const nowadays = new Date().getTime();
@@ -403,6 +407,7 @@ function pauseTimer() {
     localStorage.removeItem('timerRunning');
 }
 
+// بررسی فعا بودن تایمر هنگام بارگذاری صفحه
 window.onload = function () {
     if (localStorage.getItem('timerRunning') === "true") {
         startTimer();
@@ -412,6 +417,11 @@ window.onload = function () {
 document.getElementById('timer-start-btn').addEventListener('click', startTimer);
 document.getElementById('timer-pause-btn').addEventListener('click', pauseTimer);
 
+
+/* --------------------------------------------------------------------------
+6. اسلایدر هیرو (Hero Carousel Engine)
+هدف : جابه‌جایی اسلایدها با ترنسلیت افقی، پشتیبانی از دات‌ها، دکمه‌ها و حرکت خودکار
+-------------------------------------------------------------------------- */
 function showSlides(index) {
     sliderTrack.style.transform = `translateX(-${index * 100}%)`;
     updateDots(index);
@@ -445,6 +455,7 @@ function updateDots(index) {
 
 startAutoSlide();
 
+// توقف اسلاید خودکار هنگام هاور موس روی کانتینر
 if (sliderContainer) {
     sliderContainer.addEventListener('mouseenter', () => {
         clearInterval(slideInterval);
@@ -466,6 +477,10 @@ dots.forEach(dot => {
     });
 });
 
+/* --------------------------------------------------------------------------
+7. کاروسل بی‌نهایت افقی (Horizontal Infinite Carousel)
+هدف : اسکرول خودکار و پیوسته کارت‌ها با تکنیک کلون و انیمیشن فریم، کنترل دستی با دکمه‌ها
+-------------------------------------------------------------------------- */
 if (track) {
     const cards = Array.from(track.children);
     cards.forEach(card => {
@@ -491,6 +506,8 @@ if (track) {
 
     requestAnimationFrame(animate);
 
+        // توقف اسکرول با هاور روی ترَک
+
     track.addEventListener('mouseenter', () => {
         isPaused = true;
     });
@@ -500,6 +517,7 @@ if (track) {
 
     const step = 340;
 
+    // هدایت دستی ترَک به چپ یا راست
     function handleManualScroll(direction) {
         isPaused = true;
         clearTimeout(resumeTimeout);
@@ -527,6 +545,10 @@ if (track) {
     if (prevBtn) prevBtn.addEventListener('click', () => handleManualScroll(-1));
 }
 
+/* --------------------------------------------------------------------------
+8. شبیه‌سازی فراخوانی کارت‌های API (Mock Fetch & Terminal Render)
+هدف : رندر داینامیک سربازان سایه درون ترمینال با تاخیر انیمیشنی (شبیه‌سازی ریسپانس سرور)
+-------------------------------------------------------------------------- */
 function renderMyCards() {
     terminal.innerHTML = `<p style="color: #38bdf8;">> [SYSTEM]: Loading Custom Visual Assets...</p>`;
 
@@ -566,6 +588,11 @@ if (fetchBtn) {
     fetchBtn.addEventListener('click', renderMyCards);
 }
 
+
+/* --------------------------------------------------------------------------
+9. سیستم دستاوردها و شاخص‌ها (Achievements Criteria Engine)
+هدف : رندر داینامیک کارت‌ها، مدیریت باز/بسته شدن آکاردئونی و ذخیره وضعیت تیک‌ها در LocalStorage
+-------------------------------------------------------------------------- */
 function renderAchievements() {
     if (!criteriaContainer) return;
     criteriaContainer.innerHTML = '';
@@ -599,11 +626,13 @@ function renderAchievements() {
     ` : ''}
 `;
 
+        // رویداد کلیک برای آکاردئون
         card.addEventListener('click', () => {
             activeCriteriaId = (activeCriteriaId === item.id) ? null : item.id;
             renderAchievements();
         });
 
+        // کلیک روی تیک و جلوگیری از بالا رفتن ایونت (stopPropagation)
         const statusBtn = card.querySelector('.criteria-status');
         if (statusBtn) {
             statusBtn.addEventListener('click', (e) => {
@@ -615,19 +644,29 @@ function renderAchievements() {
         criteriaContainer.appendChild(card);
     });
 
+
+    // آپدیت نوار و متن پیشرفت
     const percent = (completedCount / achieveCriteriaData.length) * 100;
     if (progressFill) progressFill.style.width = `${percent}%`;
     if (progressText) progressText.textContent = `${completedCount} / ${achieveCriteriaData.length} Completed`;
 }
 
+
+// تغییر وضعیت تکمیل تسک و ذخیره در حافظه مرورگر
 function toggleCriteria(id) {
     completedCriteria[id] = !completedCriteria[id];
     localStorage.setItem('savedAchievementStatus', JSON.stringify(completedCriteria));
     renderAchievements();
 }
 
+// اجرای اولیه هنگام لود صفحه
 renderAchievements();
 
+
+/* --------------------------------------------------------------------------
+10. کاروسل عمودی مونولیت (Vertical Monolith Carousel Engine)
+هدف : اسکرول عمودی پیوسته با requestAnimationFrame، تعامل با چرخ موس (Wheel) و دکمه‌ها
+-------------------------------------------------------------------------- */
 if (vTrack) {
     const originalCards = Array.from(vTrack.children);
     originalCards.forEach(card => {
@@ -640,10 +679,14 @@ if (vTrack) {
     let isPaused = false;
     let animationFrameId = null;
 
+
+    // نقطه عطف ریست شدن اسکرول (نصف ارتفاع کامل ترَک کلون شده)
     function getResetThreshold() {
         return vTrack.scrollHeight / 2;
     }
 
+
+    // چرخه حرکتی فریم به فریم عمودی
     function scrollStep() {
         if (!isPaused) {
             currentY += speed;
@@ -662,6 +705,8 @@ if (vTrack) {
 
     animationFrameId = requestAnimationFrame(scrollStep);
 
+
+    // توقف انیمیشن با هاور موس و پشتیبانی از اسکرول با چرخ موس
     if (vWrapper) {
         vWrapper.addEventListener('mouseenter', () => {
             isPaused = true;
@@ -684,6 +729,8 @@ if (vTrack) {
         });
     }
 
+
+    // دکمه اسکرول به کارت بعدی (پایین)
     if (vNextBtn) {
         vNextBtn.addEventListener('click', () => {
             const cardHeight = vTrack.firstElementChild.offsetHeight;
@@ -695,6 +742,7 @@ if (vTrack) {
         });
     }
 
+    // دکمه اسکرول به کارت قبلی (بالا)
     if (vPrevBtn) {
         vPrevBtn.addEventListener('click', () => {
             const cardHeight = vTrack.firstElementChild.offsetHeight;
