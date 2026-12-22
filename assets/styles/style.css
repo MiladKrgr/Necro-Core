@@ -1,3 +1,6 @@
+/* ==========================================================================
+1. فونت‌ها و تایپوگرافی خارجی (Fonts & Typography)
+========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap');
 
 @font-face {
@@ -6,12 +9,12 @@
     font-weight: 800;
     font-style: normal;
     font-display: swap;
-    /* بارگذاری بهینه بدون مسدود کردن رندر صفحه */
 }
 
 
-
-/* ==================== 1. DESIGN TOKENS & VARIABLES ==================== */
+/* ==========================================================================
+2. متغیرها و توکن‌های طراحی (Design Tokens & CSS Variables)
+========================================================================== */
 :root {
     --bg-primary: #0a0a0c;
     --bg-secondary: #121318;
@@ -31,10 +34,10 @@
     --font-mono: "Fira Code", "Courier New", Courier, monospace;
 }
 
-/* ==================== 2. JAVASCRIPT LIGHT MODE SWITCH ==================== */
 
-
-/* متغیرهای حالتِ تاریک - وقتی کلاس dark-mode روی wrapper باشه اعمال میشه */
+/* ==========================================================================
+3. متغیرهای تم روشن/دارک (Theme Switch Variables)
+========================================================================== */
 .site-wrapper.dark-mode {
     --bg-primary: #f5f6f8;
     --bg-secondary: #ffffff;
@@ -47,13 +50,14 @@
     --accent-crimson: #d90429;
 }
 
-/* تغییر موقعیتِ توپِ سوئیچ - وقتی کلاس dark-mode باشه اعمال میشه */
 .site-wrapper.dark-mode .switch-ball {
     transform: translateX(26px);
 }
 
 
-/* ==================== 3. RESET & GLOBAL STYLES ==================== */
+/* ==========================================================================
+4. ریست و استایل‌های سراسری (Reset & Global Styles)
+========================================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -78,11 +82,8 @@ body {
 .footer-container {
     max-width: 1300px;
     margin: 0 auto;
-    /* مرکز کردنِ دقیق */
     width: 100%;
-    /* اطمینان از اینکه المان‌ها عرضِ والد را پر می‌کنند */
     padding: 0;
-    /* حذفِ پدینگِ اضافه اگر قبلاً بوده */
 }
 
 .site-wrapper {
@@ -91,10 +92,8 @@ body {
     flex-direction: column;
     background-color: var(--bg-primary);
     transition: background-color var(--transition), color var(--transition);
-    /* اضافه کردنِ این خط برای حفاظت از لبه‌ها در موبایل */
     padding: 1rem 1rem;
     overflow-x: hidden;
-    /* جلوگیری از اسکرول افقیِ مزاحم */
     margin-bottom: 1rem;
 }
 
@@ -116,7 +115,10 @@ img {
     object-fit: cover;
 }
 
-/* Utility Buttons */
+
+/* ==========================================================================
+5. دکمه‌ها و المان‌های عمومی (Button Utilities)
+========================================================================== */
 .btn {
     padding: 0.65rem 1.4rem;
     font-size: 0.9rem;
@@ -181,7 +183,10 @@ img {
     border-color: var(--accent-crimson);
 }
 
-/* ==================== 4. HEADER & NAVBAR (PURE CSS DROPDOWN) ==================== */
+
+/* ==========================================================================
+6. هدر، منوی ناوبری و دراپ‌داون (Header & Navigation)
+========================================================================== */
 .main-header {
     background: var(--bg-secondary);
     border-bottom: 1px solid var(--border-color);
@@ -237,7 +242,6 @@ img {
     background-color: var(--bg-surface);
 }
 
-/* Dropdown */
 .dropdown {
     position: relative;
 }
@@ -275,7 +279,6 @@ img {
     background-color: var(--bg-surface);
 }
 
-/* Dropdown */
 .dropdown {
     position: relative;
 }
@@ -315,7 +318,6 @@ img {
     transform: translateY(0);
 }
 
-/* Theme Switch Button */
 .header-actions {
     display: flex;
     align-items: center;
@@ -323,11 +325,14 @@ img {
 }
 
 .theme-switch {
-
     gap: 3rem;
     align-items: center;
 }
 
+
+/* ==========================================================================
+7. بخش هیرو و اسلایدر اصلی (Hero Section & Carousel Slider)
+========================================================================== */
 .badge {
     display: inline-block;
     background: rgba(255, 42, 66, 0.15);
@@ -362,7 +367,6 @@ img {
     gap: 1rem;
 }
 
-/* Hero Slider */
 .hero-slider-chamber {
     position: relative;
     border-radius: var(--radius-lg);
@@ -455,7 +459,10 @@ img {
     background: var(--accent-crimson);
 }
 
-/* ==================== 6. CAROUSELS (HORIZONTAL & VERTICAL) ==================== */
+
+/* ==========================================================================
+8. چیدمان بدنه و کاروسل‌های افقی و عمودی (Carousels Layout)
+========================================================================== */
 .main-content {
     max-width: 1300px;
     margin: 0 auto;
@@ -479,20 +486,16 @@ img {
     gap: 0.5rem;
 }
 
-/* Horizontal Carousel */
 .horizontal-carousel-track {
     display: flex;
     gap: 20px;
     overflow-x: auto;
     scrollbar-width: none;
-    /* فایرفاکس */
     -ms-overflow-style: none;
-    /* اج */
 }
 
 .horizontal-carousel-track::-webkit-scrollbar {
     display: none;
-    /* کروم و بقیه */
 }
 
 .horizontal-carousel-track::-webkit-scrollbar-thumb {
@@ -524,7 +527,6 @@ img {
     color: var(--text-secondary);
 }
 
-/* Vertical Carousel */
 .vertical-carousel-wrapper {
     height: 480px;
     overflow: hidden;
@@ -533,9 +535,7 @@ img {
     border-radius: var(--radius-lg);
     background: var(--bg-surface);
     padding: 1rem;
-
 }
-
 
 .vertical-carousel-track::-webkit-scrollbar {
     width: 6px;
@@ -554,7 +554,6 @@ img {
     transition: transform 0.9s ease-in-out;
 }
 
-
 .v-card {
     display: flex;
     gap: 1.5rem;
@@ -571,7 +570,10 @@ img {
     height: 100%;
 }
 
-/* ==================== 7. HYBRID GRID (MASONRY MATRIX) ==================== */
+
+/* ==========================================================================
+9. گرید هیبریدی و فیلتر گالری (Hybrid Grid & Masonry Matrix)
+========================================================================== */
 .filter-group {
     display: flex;
     gap: 0.5rem;
@@ -630,7 +632,6 @@ img {
     border-radius: 4px;
 }
 
-/* Grid Spanning Classes */
 .item-horizontal {
     grid-column: span 2;
 }
@@ -644,7 +645,10 @@ img {
     grid-row: span 1;
 }
 
-/* ==================== 8. COUNTDOWN TIMER ==================== */
+
+/* ==========================================================================
+10. ماژول تایمر شمارش معکوس (Countdown Timer Module)
+========================================================================== */
 .timer-module {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
@@ -696,7 +700,10 @@ img {
     flex-wrap: wrap;
 }
 
-/* ==================== 9. JS LAB & TERMINAL ==================== */
+
+/* ==========================================================================
+11. ترمینال و بخش آزمایشگاه (JS Lab & Terminal)
+========================================================================== */
 .lab-grid {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
@@ -741,7 +748,6 @@ img {
     font-family: var(--font-mono);
     font-size: 0.9rem;
     color: #4af626;
-    /* Terminal green */
     height: 220px;
     overflow-y: auto;
 }
@@ -750,7 +756,10 @@ img {
     margin-bottom: 0.4rem;
 }
 
-/* ==================== 10. FOOTER ==================== */
+
+/* ==========================================================================
+12. فوتر سایت (Site Footer)
+========================================================================== */
 .main-footer {
     background: var(--bg-secondary);
     border-top: 1px solid var(--border-color);
@@ -804,7 +813,10 @@ img {
     font-size: 0.85rem;
 }
 
-/* ==================== 11. RESPONSIVE MEDIA QUERIES ==================== */
+
+/* ==========================================================================
+13. واکنش‌گرایی و مدیا کوئری‌ها (Responsive Media Queries)
+========================================================================== */
 @media (max-width: 992px) {
     .hero-section {
         grid-template-columns: 1fr;
@@ -824,21 +836,23 @@ img {
 }
 
 
-/* ==================== SECTION SPACER (Breathing Room) ==================== */
+/* ==========================================================================
+14. فاصله‌گذاری و استایل‌های تکمیلی هیرو (Section Spacers)
+========================================================================== */
 .section-spacer {
     padding-top: 1rem;
     padding-bottom: 1rem;
 }
 
-/* برای اینکه هیرو (Hero) خیلی زیاد از بالا فاصله نگیرد */
 .hero-section {
     padding-top: 2rem;
     padding-bottom: 4rem;
 }
 
-/* Header Toggle Code : Css Upgrades */
 
-/* وضعیت Awakened / Ready */
+/* ==========================================================================
+15. استایل‌های وضعیت بیداری و تعاملی هدر (Awakened & Status Indicators)
+========================================================================== */
 .is-awakened {
     color: #00ff66 !important;
     text-shadow: 0 0 10px rgba(0, 255, 102, 0.5) !important;
@@ -851,37 +865,26 @@ img {
 }
 
 .badge-awakened {
-    /* پس‌زمینه نیمه‌شفاف شیشه‌ای با کمی بلور برای لایه پشتش */
     background: rgba(0, 255, 102, 0.08) !important;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-
-    /* رنگ متن و تایپوگرافی تمیز نئونی */
     color: #e6fff0 !important;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-
-    /* بردر باریک فسفری با اوپاسیتی کنترل‌شده */
     border: 1px solid rgba(0, 255, 102, 0.6) !important;
     border-radius: 9999px;
-    /* شکل کپسولی تمیز */
     padding: 6px 14px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-
-    /* شبیه‌سازی نور نئون روی متن */
     text-shadow:
         0 0 4px #00ff66,
         0 0 12px rgba(0, 255, 102, 0.7);
-
-    /* سه‌لایه Glow: تابش داخلی + هسته خارجی + هاله محیطی */
     box-shadow:
         inset 0 0 10px rgba(0, 255, 102, 0.25),
         0 0 10px rgba(0, 255, 102, 0.5),
         0 0 25px rgba(0, 255, 102, 0.25) !important;
-
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -889,33 +892,26 @@ img {
     background: rgba(255, 0, 51, 0.06) !important;
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-
     color: #ffb3be !important;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
-
     border: 1px solid rgba(255, 0, 51, 0.4) !important;
     border-radius: 9999px;
     padding: 6px 14px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-
     text-shadow:
         0 0 4px #ff0033,
         0 0 10px rgba(255, 0, 51, 0.6);
-
     box-shadow:
         inset 0 0 8px rgba(255, 0, 51, 0.2),
         0 0 8px rgba(255, 0, 51, 0.35),
         0 0 18px rgba(255, 0, 51, 0.15) !important;
-
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-
-/* وضعیت Not Ready */
 .is-not-ready {
     color: #ff0033 !important;
     text-shadow: 0 0 10px rgba(204, 29, 64, 0.5) !important;
@@ -927,8 +923,10 @@ img {
     color: #fff !important;
 }
 
-/* adding IMg  */
 
+/* ==========================================================================
+16. فرم افزودن آیتم و تنظیمات کاروسل (Item Form & Carousel Viewport)
+========================================================================== */
 #item-form {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
@@ -952,7 +950,6 @@ img {
     flex: 1 1 200px;
     transition: border-color var(--transition), box-shadow var(--transition);
 }
-
 
 #item-form input[type="text"]::placeholder {
     color: var(--accent-red);
@@ -1005,9 +1002,7 @@ img {
     border: 1px solid var(--accent-crimson);
     border-radius: var(--radius-lg);
     cursor: pointer;
-
     transition: var(--transition);
-
 }
 
 .save-toggle-label input:checked {
@@ -1026,24 +1021,20 @@ img {
 }
 
 
-/* ==================== ACHIEVEMENT MODULE STYLES ==================== */
+/* ==========================================================================
+17. سیستم دستاوردها و شاخص‌ها (Achievement Module Styles)
+========================================================================== */
 .achievement-section {
-    /* اعمال فونت فانتزی/وارکرافت فقط به این سکشن */
     font-family: 'Cinzel Decorative', 'WarcraftFantasy', serif;
-    /* font-family: 'Cinzel', serif; */
-
-
 }
 
 .achievement-card {
     background: radial-gradient(circle at top left, #1a1528, #0d0e12 70%);
     border: 2px solid #3d2b1f;
-    /* بردر برنزی-سنگی سبک واو */
     box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.6);
     border-radius: var(--radius-lg);
     padding: 1.8rem;
     position: relative;
-
 }
 
 .achievement-title {
@@ -1052,15 +1043,11 @@ img {
     font-size: 1.9rem;
     padding-bottom: 3rem;
     letter-spacing: 2px;
-
-
-    /* گرادینت نارنجی و طلایی */
     background: linear-gradient(135deg, #ff6a00 0%, #ffb300 50%, #ffd700 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     color: transparent;
-    /* پشتیبانی از مرورگرهای استاندارد */
 }
 
 .achievement-title::first-letter {
@@ -1082,7 +1069,6 @@ img {
     height: 64px;
     background: #000;
     border: 2px solid #ffd100;
-    /* طلایی واو */
     border-radius: 8px;
     display: flex;
     flex-direction: column;
@@ -1139,7 +1125,6 @@ img {
     margin: 0.4rem 0 0.8rem;
 }
 
-/* نوار پیشرفت */
 .achieve-progress-wrapper {
     display: flex;
     align-items: center;
@@ -1169,7 +1154,6 @@ img {
     white-space: nowrap;
 }
 
-/* شبکه ۵ معیار */
 .criteria-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1223,7 +1207,6 @@ img {
     transition: all var(--transition);
 }
 
-/* وقتی تیک می‌خوره (مثل استایل اچیومنت WoW کامل‌شده) */
 .criteria-item.completed {
     border-color: rgba(34, 197, 94, 0.4);
     background: rgba(34, 197, 94, 0.05);
@@ -1240,7 +1223,6 @@ img {
     font-weight: bold;
 }
 
-/* هدر کارت: چینش افقی و فاصله مناسب */
 .criteria-header {
     display: flex;
     justify-content: space-between;
@@ -1249,7 +1231,6 @@ img {
     gap: 12px;
 }
 
-/* بخش نام و تایتل پاداش */
 .criteria-info {
     display: flex;
     flex-direction: column;
@@ -1257,12 +1238,10 @@ img {
     gap: 4px;
 }
 
-/* تایتل پاداش اختصاصی با رنگ طلایی کلاسیک WoW */
 .criteria-reward-title {
     font-size: 0.75rem;
     font-weight: 600;
     color: #ffd100;
-    /* طلایی لجندری */
     letter-spacing: 0.5px;
     text-shadow: 0 0 6px rgba(255, 209, 0, 0.3);
 }
