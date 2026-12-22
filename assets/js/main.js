@@ -250,6 +250,18 @@ let activeCriteriaId = null;
 // وضعیت تکمیل ماموریت‌ها که از حافظه مرورگر خوانده می‌شود تا با رفرش صفحه ریست نشود
 let completedCriteria = JSON.parse(localStorage.getItem('savedAchievementStatus')) || {};
 
+
+
+/* ==========================================================================
+بخش توابع و شرط ها عملگرها (Functions & Conditionals & EventListeners)
+========================================================================== */
+
+/* --------------------------------------------------------------------------
+مدیریت وضعیت المان های ارتش سایه در هدر (Shadow Army State Management)
+هدف : تغییر وضعیت بین حالت بیداری (Awakened) و غیر فعال کردن (DisActived) و ذخیره آن در (LocalStorage)
+-------------------------------------------------------------------------- */
+
+// اعمال استایل و متن وضعیت بیداری به هدر صفحه
 function applyAwakenedState() {
     headerBtn.textContent = 'Awakened';
     heroTitle.textContent = `${armyStatus.commander} Welcome To Our Army , Units ${armyStatus.unitCount} , Ready`;
@@ -265,6 +277,7 @@ function applyAwakenedState() {
     badgeActive.classList.add('badge-awakened');
 }
 
+// اعمال استایل و متن وضعیت غیرفعال/آماده نبودن به هدر صفحه 
 function applyDeactivatedState() {
     heroTitle.textContent = 'Player Is Not Ready Yet';
     headerBtn.textContent = 'Not Awakened';
