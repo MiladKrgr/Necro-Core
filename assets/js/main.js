@@ -1,41 +1,138 @@
+// __________________________________________________________
+
+// انتخابگر های DOM (DOM Elements & Selectors)
+
+// __________________________________________________________
 
 
+/* ==========================================================================
+   ۱. المان‌های بخش هدر (Header) و هیرو (Hero Section)
+   هدف: دسترسی به بخش‌های متنی و دکمه‌های اصلی بالای صفحه برای تغییرات داینامیک
+   ========================================================================== */
+
+// دکمه اصلی هدر سایت برای اکشم خاص یا هدایت
 const headerBtn = document.getElementById('header-action-btn');
+
+// تایتل هیرو بالای صفحه : با کلیک بر روی دکمه آپدیت میشود 
 const heroTitle = document.getElementById('hero-title');
+
+// توضیحات هیرو : با کلیک بر روی دکمه هدر اکشن آپدیت میشود 
 const heroDesc = document.getElementById('hero-desc');
+
+// بج (‌نشان بالای صفحه) : با کلیک بر روی هدر اکشن آپدیت میشود 
 const badgeActive = document.getElementById('badge');
 
+/* ==========================================================================
+المان های بخش ترمینال پایین صفحه و بخش انجکشن و دکمه های مربوط به تزریق المان به DOM  (Terminal Screen) (lab Input)
+هدف : انتقال نوشته ها درون اینپوت به صفحه مشکی رنگ ترمینال + حذف آنها و انتقال API به صفحه مشکی 
+========================================================================== */ 
+
+// صفحه مشکی ترمینال جایی که داده ها از اینپوت به آن انتقال پیدا میکنند ( با استفاده از دکمه ها )
 const terminal = document.getElementById('terminal-screen');
+
+// دکمه انتقال ( تزریق ) به ترمینال اسکرین 
 const injectBtn = document.getElementById('inject-btn');
+
+// اینپوت انتقال به ترمینال اسکرین
 const labInput = document.getElementById('lab-input');
+
+// دکمه پاکسازی حذف داده ها از ترمینال اسکرین
 const purgeBtn = document.getElementById('clear-term-btn');
+
+// دکمه شبیه‌سازی درخواست API و چاپ ریسپانس تستی در ترمینال
 const fetchBtn = document.getElementById('fetch-sim-btn');
 
+
+/* ==========================================================================
+بخش گالری عکس های عمودی و افقی (Vertical - Horizontal Carousel)
+هدف : ساختن یه گالری از عکس های عمودی افقی + فیلتر عکس ها بر اساس نوع عکس ( عمودی یا افقی )
+========================================================================== */
+
+// لیست تمام دکمه‌های فیلتر (چون چنتاست: همه، عمودی، افقی)
 const filterBtn = document.querySelectorAll('.filter-btn');
+
+// لیست تمام کارت‌های عکس در سیستم گرید که قراره بر اساس فیلتر مخفی یا ظاهر بشن
 const gridItem = document.querySelectorAll('.grid-item');
 
+
+// کانتینر اصلی کل صفحات سایت؛ هدف: تارگت اصلی برای اعمال کلاس تم (dark-mode) و متغیرهای CSS
 const siteWrapper = document.querySelector('.site-wrapper');
+
+// دکمه آیکون تغییر تم (خورشید/ماه)؛ با کلیک، کلاس dark-mode روی siteWrapper سوئیچ می‌شود
 const themeSwitch = document.querySelector('.theme-switch');
 
+
+
+/* ==========================================================================
+بخش مربوط به هیرو اسلایدر (Hero Slider)
+هدف : کنترل اسلایدر اصلی با دکمه‌ها (Prev/Next)، دات‌های ناوبری، و جابه‌جایی خودکار (Autoplay)
+========================================================================== */
+
+// لیست تک‌تک اسلایدها؛ برای اضافه یا حذف کردن کلاس active و تغییر میزان شفافیت (Opacity)
 const sliders = document.querySelectorAll('.slide');
+
+// ریل متحرک اسلایدر؛ المانی که با تغییر translateX جابه‌جا می‌شود و عکس‌ها را حرکت می‌دهد
 const sliderTrack = document.querySelector('.slider-track');
+
+// کانتینر اصلی اسلایدر؛ هدف: تشخیص ورود/خروج موس (Hover) برای متوقف کردن یا ادامه Autoplay
 const sliderContainer = document.getElementById('hero-slider');
+
+// دکمه بازگشت به اسلاید قبلی
 const prevSlider = document.getElementById('slider-prev');
+
+// دکمه رفتن به اسلاید بعدی
 const nextSlider = document.getElementById('slider-next');
+
+// دات‌ها (نقاط پایین اسلایدر) برای پریدن مستقیم به یک اسلاید خاص
 const dots = document.querySelectorAll('.dot');
 
+
+/* ==========================================================================
+بخش کاروسل افقی بی‌نهایت (Horizontal Infinite Carousel)
+هدف: نمایش کارت‌ها به صورت اسکرول افقی مداوم و نرم، همراه با دکمه‌های پرش دستی
+========================================================================== */
+
+// ریل افقی کارت‌ها؛ برای اسکرول مداوم (scrollLeft) و کپی کردن کارت‌ها جهت حلقه بی‌نهایت
 const track = document.getElementById('h-carousel-track');
+
+// دکمه بازگشت دستی؛ حرکت دادن ریل به اندازه یک قدم (Step) به سمت عقب
 const prevBtn = document.getElementById('h-prev');
+
+// دکمه رفتن دستی؛ حرکت دادن ریل به اندازه یک قدم (Step) به سمت جلو
 const nextBtn = document.getElementById('h-next');
 
+/* ==========================================================================
+بخش سیستم دستاوردها و مأموریت‌ها (Achievements & Progress System)
+هدف: نمایش کارت‌های اهداف، مدیریت وضعیت تیک‌زدن‌ها (Completed)، و آپدیت زنده نوار پیشرفت
+========================================================================== */
+
+// کانتینر اصلی گرید؛ جایی که ۵ ماموریت (achieveCriteriaData) به صورت کارت‌های آکاردئونی درونش رندر می‌شوند
 const criteriaContainer = document.getElementById('criteria-grid');
+
+// نوار داخلی پرشونده (Fill)؛ مقدار عرض (width) آن به صورت درصدی بر اساس پیشرفت کاربر آپدیت می‌شود
 const progressFill = document.getElementById('achieve-progress-fill');
+
+// متنی که تعداد کل ماموریت‌های انجام شده را نمایش می‌دهد (مثلاً: 3 / 5 Completed)
 const progressText = document.getElementById('achieve-progress-text');
 
+/* ==========================================================================
+بخش کاروسل عمودی بی‌نهایت (Vertical Monolith Carousel)
+هدف: حرکت نرم و خودکار کارت‌ها به سمت بالا با requestAnimationFrame، پشتیبانی از Wheel موس و دکمه‌های ناوبری دستی
+========================================================================== */
+
+// ریل عمودی کارت‌ها؛ المانی که با translateY(-currentY px) به بالا حرکت کرده و کارت‌هایش کلون (Clone) می‌شوند
 const vTrack = document.getElementById('v-carousel-track');
+
+// دکمه پرش به عقب؛ اسکرول دستی ریل به اندازه ارتفاع یک کارت به سمت پایین (عقب)
 const vPrevBtn = document.getElementById('v-prev');
+
+// دکمه پرش به جلو؛ اسکرول دستی ریل به اندازه ارتفاع یک کارت به سمت بالا (جلو)
 const vNextBtn = document.getElementById('v-next');
+
+// کانتینر والد ریل عمودی؛ جهت گوش دادن به رویدادهای hover (توقف حرکت) و چرخ موس (Wheel Scroll)
 const vWrapper = document.querySelector('.vertical-carousel-wrapper');
+
+
 
 const armyStatus = {
     commander: 'Wilad',
