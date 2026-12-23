@@ -754,3 +754,6 @@ if (vTrack) {
         });
     }
 }
+
+const modal = document.getElementById('myModal');
+const closeBtn = document.getElementsByClassName('close'[0]);
