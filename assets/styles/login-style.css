@@ -1,0 +1,45 @@
+/* ==========================================================================
+1. متغیرها و توکن‌های طراحی (Design Tokens & CSS Variables)
+========================================================================== */
+:root {
+    --bg-primary: #0a0a0c;
+    --bg-secondary: #121318;
+    --bg-surface: #1a1c23;
+    --bg-card: #20232c;
+    --text-primary: #f0f2f5;
+    --text-secondary: #9aa0a6;
+    --accent-red: #c9182b;
+    --accent-crimson: #ff2a42;
+    --accent-wine: #9B111E73;
+    --border-color: #2b2f3a;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --transition: 0.25s ease-in-out;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-mono: "Fira Code", "Courier New", Courier, monospace;
+}
+
+
+/* ==========================================================================
+4. ریست و استایل‌های سراسری (Reset & Global Styles)
+========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding: 10px;
+}

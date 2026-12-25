@@ -1268,7 +1268,7 @@ img {
 
 
 .modal {
-    /* display: none; */
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
@@ -1294,7 +1294,7 @@ img {
 }
 
 .close {
-    display: none;
+    
     text-align: center;
     position: absolute;
     top: 8px;
