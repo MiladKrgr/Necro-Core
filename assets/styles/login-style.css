@@ -18,6 +18,8 @@
     --transition: 0.25s ease-in-out;
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     --font-mono: "Fira Code", "Courier New", Courier, monospace;
+    --border-radius: 12px;
+    --transition-speed: 0.3s;
 }
 
 
@@ -42,4 +44,74 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
     padding: 10px;
+}
+
+/* ==========================================================================
+مدیریت فضای کل صفحه ( Window managment )
+========================================================================== */
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+}
+
+/* ==========================================================================
+کارت لاگین ( login Card )
+========================================================================== */
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    /* محدودیت عرضی برای دکستاپ ( 400px) */
+    max-width: 400px;
+    /* فضای داخلی برای تنفس المان ها */
+    padding: 40px;
+
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+
+    /* سایه برای ایجاد عمق (Depth) */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+}
+
+/* ==========================================================================
+4. ریست و استایل‌های سراسری (Reset & Global Styles)
+========================================================================== */
+
+.input-group {
+    display: flex;
+    /* لیبل بالا، اینپوت پایین */
+    flex-direction: column;
+    /* فاصله بین لیبل و اینپوت */
+    gap: 6px;
+}
+
+.input-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--accent-red);
+    padding: 10px 0;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: var(--transition-speed);
+}
+
+.input-field:focus {
+    /* حذف خط دور پیش‌فرض مرورگر */
+    outline: none;
+    /* خط پایین رنگی شود */
+    border-bottom-color: var(--accent-crimson);
+}
+
+
+.label-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
 }
