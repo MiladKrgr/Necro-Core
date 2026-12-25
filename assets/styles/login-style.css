@@ -38,13 +38,34 @@ html {
 }
 
 body {
-    background-color: var(--bg-primary);
+    background-color: #0a0a0c;
     color: var(--text-primary);
     font-family: var(--font-sans);
     line-height: 1.6;
     overflow-x: hidden;
     padding: 10px;
 }
+
+body::before {
+    content: "";
+    position: fixed;
+    /* استفاده از fixed باعث می‌شود وقتی اسکرول می‌کنی، عکس تکان نخورد */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* خلاصه کردن تمام ویژگی‌های بک‌گراند */
+    background: url('/assets/img/SadhowMonarch.jpg') center / cover no-repeat;
+
+    /* اینجا جادو اتفاق می‌افتد: کنترل شفافیت فقط برای عکس */
+    opacity: 0.4;
+    /* این عدد را کم و زیاد کن تا به نتیجه دلخواه برسی */
+
+    z-index: -1;
+    /* می‌فرستیم پشت تمام عناصر صفحه */
+}
+
 
 /* ==========================================================================
 مدیریت فضای کل صفحه ( Window managment )
@@ -54,7 +75,7 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: var(--bg-primary);
+    /* background-color: var(--bg-primary); */
 }
 
 /* ==========================================================================
@@ -63,6 +84,7 @@ body {
 .form-section {
     display: flex;
     flex-direction: column;
+
     gap: 24px;
 
     width: 100%;
@@ -84,34 +106,107 @@ body {
 ========================================================================== */
 
 .input-group {
+    /* برای کنترل موقعیت لیبل  */
+    position: relative;
     display: flex;
     /* لیبل بالا، اینپوت پایین */
     flex-direction: column;
     /* فاصله بین لیبل و اینپوت */
-    gap: 6px;
+    margin-bottom: 25px;
 }
 
 .input-field {
     width: 100%;
     background: transparent;
     border: none;
-    border-bottom: 2px solid var(--accent-red);
-    padding: 10px 0;
+    border-bottom: 2px solid var(--accent-crimson);
+    padding: 12px 0;
     color: var(--text-primary);
     font-size: 1rem;
-    transition: var(--transition-speed);
-}
-
-.input-field:focus {
-    /* حذف خط دور پیش‌فرض مرورگر */
     outline: none;
-    /* خط پایین رنگی شود */
-    border-bottom-color: var(--accent-crimson);
+    transition: all 0.3s ease-in;
 }
-
 
 .label-text {
-    font-size: 0.85rem;
+    position: absolute;
+    top: 12px;
+    left: 0;
     color: var(--text-secondary);
-    font-weight: 500;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-field:focus~.label-text,
+.input-field:not(:placeholder-shown)~.label-text {
+    top: -18px;
+    font-size: 0.75rem;
+    color: var(--accent-crimson);
+}
+
+.input-group::after {
+    content: "";
+    background: linear-gradient(to right, #dcfce7, #86efac, #4ade80, #22c55e, #15803d);
+    width: 100%;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-out;
+    /* انیمیشن نرم */
+    pointer-events: none;
+    /* برای اینکه روی کلیک اثر نگذارد */
+    z-index: 2;
+
+}
+
+.input-group:focus-within .input-field {
+    border-bottom-color: transparent;
+    /* خط خاکستری را حذف/شفاف کن تا گرادیانت تنها بماند */
+}
+
+
+.input-group:focus-within::after {
+    transform: scaleX(1);
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.submit-btn {
+    color: var(--text-primary);
+    background-color: var(--accent-wine);
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease-in;
+}
+
+.submit-btn:hover {
+    background-color: var(--accent-crimson);
+}
+
+.back-to-home {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.back-link {
+    color: #c9182b;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: opacity var(--transition-speed) ease;
+    
+}
+
+.back-link:hover {
+    opacity: 0.7;
+    text-decoration: underline;
 }
