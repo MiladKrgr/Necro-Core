@@ -94,11 +94,16 @@ body::before {
     padding: 40px;
 
     background-color: var(--bg-card);
+    border: 1px solid var(--accent-wine);
     border-radius: var(--border-radius);
 
     /* سایه برای ایجاد عمق (Depth) */
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 
+}
+
+.title {
+    text-align: center;
 }
 
 /* ==========================================================================
