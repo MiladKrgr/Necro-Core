@@ -1,24 +1,46 @@
-// ۱. انتخاب المان‌ها از قلمرو DOM
-const loginForm = document.getElementById('formSection');
-const usernameInput = document.getElementById('input-username');
-const emailInput = document.getElementById('input-mail');
-const passwordInput = document.getElementById('input-password');
+const form = document.getElementById("form-section");
+const usernameInput = document.getElementById("input-username");
+const emailInput = document.getElementById("input-mail");
+const passwordInput = document.getElementById("input-password");
+const submitBtn = form.querySelector(".submit-btn");
 
-// ۲. گوش دادن به رویداد سابمیت (Submit Event)
-loginForm.addEventListener('submit', (event) => {
-    // جلوگیری از رفرش شدن صفحه (خیلی حیاتی!)
-    event.preventDefault();
+// محل نمایش پیام
+const message = document.createElement("p");
+message.setAttribute("role", "status");
+form.querySelector(".button-group").before(message);
 
-    // ۳. استخراج داده‌ها (Extraction)
-    const userData = {
-        username: usernameInput.value,
-        email: emailInput.value,
-        password: passwordInput.value
-    };
+function showMessage(text, color) {
+    message.textContent = text;
+    message.style.color = color;
+}
 
-    // نمایش نتیجه در کنسول برای تست (مثل دیدن ردپای یک جادوگر!)
-    console.log("💀 Necro-Login Attempted:", userData);
+form.addEventListener("submit", (event) => {
+    event.preventDefault(); // جلوگیری از رفرش صفحه
 
-    // اینجا جاییه که بعداً باید به سرور (Backend) درخواست بفرستی
-    alert(`Welcome back, ${userData.username}! Check the console for details.`);
+    const username = usernameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (username.length < 3) {
+        showMessage("Username must be at least 3 characters.", "crimson");
+        usernameInput.focus();
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage("Password must be at least 8 characters.", "crimson");
+        passwordInput.focus();
+        return;
+    }
+
+    submitBtn.disabled = true;
+    showMessage("Logging in...", "gray");
+
+    // شبیه‌سازی درخواست به سرور
+    setTimeout(() => {
+        showMessage(`Welcome, ${username}!`, "seagreen");
+        console.log("Login data:", { username, email });
+        submitBtn.disabled = false;
+        form.reset();
+    }, 1000);
 });

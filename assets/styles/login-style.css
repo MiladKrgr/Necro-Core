@@ -8,6 +8,7 @@
     --bg-card: #20232c;
     --text-primary: #f0f2f5;
     --text-secondary: #9aa0a6;
+    --text-succes:#22c55e;
     --accent-red: #c9182b;
     --accent-crimson: #ff2a42;
     --accent-wine: #9B111E73;
@@ -59,11 +60,13 @@ body::before {
     background: url('/assets/img/SadhowMonarch.jpg') center / cover no-repeat;
 
     /* اینجا جادو اتفاق می‌افتد: کنترل شفافیت فقط برای عکس */
-    opacity: 0.4;
+    opacity: 0.5;
     /* این عدد را کم و زیاد کن تا به نتیجه دلخواه برسی */
 
     z-index: -1;
     /* می‌فرستیم پشت تمام عناصر صفحه */
+
+
 }
 
 
@@ -75,7 +78,6 @@ body::before {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    /* background-color: var(--bg-primary); */
 }
 
 /* ==========================================================================
@@ -145,7 +147,7 @@ body::before {
 .input-field:not(:placeholder-shown)~.label-text {
     top: -18px;
     font-size: 0.75rem;
-    color: var(--accent-crimson);
+    color: var(--text-succes);
 }
 
 .input-group::after {
@@ -208,7 +210,7 @@ body::before {
     text-decoration: none;
     font-size: 0.9rem;
     transition: opacity var(--transition-speed) ease;
-    
+
 }
 
 .back-link:hover {
